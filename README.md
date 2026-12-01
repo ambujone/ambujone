@@ -9,6 +9,18 @@ I now contribute to open-source **Julia tooling**, including the interpreter, mo
 ## Open source
 
 <!-- oss:start -->
+**3 merged · 16 in review · 8 projects** <sub>(updated 2026-12-01)</sub>
+
+| Project | Merged | In review | Recent work |
+|---|:---:|:---:|---|
+| [morluto/rea](https://github.com/morluto/rea) | 2 | 0 | ✅ [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)<br>✅ [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123) |
+| [jjovalle99/postnatal-pulse](https://github.com/jjovalle99/postnatal-pulse) | 1 | 0 | ✅ [Complete fixture SSE contract, Send PDF, modal a11y, demo gating](https://github.com/jjovalle99/postnatal-pulse/pull/1) |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 5 | 🔍 [fix(code_execution): exclude deferred and hosted-refused tools from execute_code schema](https://github.com/NousResearch/hermes-agent/pull/161905)<br>🔍 [fix(node): honor HERMES_NODE and PATH fallback in find_node_executable](https://github.com/NousResearch/hermes-agent/pull/161900)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536) |
+| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 4 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [fix: check numerator of `BSImpl.Div` in `MaybeZeroQueryFn`](https://github.com/JuliaComputing/StateSelection.jl/pull/195)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
+| [JuliaComputing/JuliaHub.jl](https://github.com/JuliaComputing/JuliaHub.jl) | 0 | 3 | 🔍 [fix: add maxtime to wait_job and improve exposed job startup/error handling](https://github.com/JuliaComputing/JuliaHub.jl/pull/196)<br>🔍 [Show that memory in Job inputs is per vCPU](https://github.com/JuliaComputing/JuliaHub.jl/pull/197)<br>🔍 [Add experimental registry sync API](https://github.com/JuliaComputing/JuliaHub.jl/pull/194) |
+| [anomalyco/opencode](https://github.com/anomalyco/opencode) | 0 | 2 | 🔍 [fix(ai): drop NUL bytes before a provider request](https://github.com/anomalyco/opencode/pull/67156)<br>🔍 [fix(core): keep an agent when one permission rule is invalid](https://github.com/anomalyco/opencode/pull/67157) |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 0 | 1 | 🔍 [Replace dead Go shell tutorial link](https://github.com/codecrafters-io/build-your-own-x/pull/2128) |
+| [JuliaDebug/JuliaInterpreter.jl](https://github.com/JuliaDebug/JuliaInterpreter.jl) | 0 | 1 | 🔍 [Make breakpoint signatures apply to the call, not only the method](https://github.com/JuliaDebug/JuliaInterpreter.jl/pull/798) |
 <!-- oss:end -->
 
 ## Experience
