@@ -39,7 +39,7 @@ I now contribute to open-source **Julia tooling**, including the interpreter, mo
 - [*No-Code Artificial Intelligence*](https://www.amazon.com/dp/9355513496) (2023)
 - [*Enterprise Automation with Python*](https://www.amazon.com/dp/935551137X) (2022)
 
-All books on my [Amazon author page](https://www.amazon.com/e/B0B96QNH9S).
+All books on my [Amazon author page](https://www.amazon.com/stores/author/B0B96QNH9S).
 
 ## Recognition
 
