@@ -6,24 +6,30 @@ I contribute to open-source **Julia compiler tooling** and **AI coding agents**.
 
 ## Open source
 
+Work in progress; these pull requests are open and under review, not yet merged:
+
 - **Julia model compilation:** [StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) (JuliaHub). Exact Bareiss factorization past integer overflow, and per-site linear-solve caches for ModelingToolkit models.
 - **Julia debugging:** [JuliaInterpreter.jl](https://github.com/JuliaDebug/JuliaInterpreter.jl). Breakpoint signatures that match the actual call, not just the method.
 - **JuliaHub platform:** [JuliaHub.jl](https://github.com/JuliaComputing/JuliaHub.jl). A registry sync API and job waits with a strict time limit.
+- **Julia compiler and autodiff:** [julia](https://github.com/JuliaLang/julia), [Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl), [Lux.jl](https://github.com/LuxDL/Lux.jl) and [NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl). A codegen fix for `ccall` with field-less mutable return types, and correctness fixes in reverse-mode rules, weight normalization and Jacobian caches.
 - **AI coding agents:** [opencode](https://github.com/anomalyco/opencode) and [hermes-agent](https://github.com/NousResearch/hermes-agent). Config resilience, clean provider requests and correct tool schemas.
 
 <!-- oss:start -->
-**3 merged · 13 in review · 8 projects** <sub>(updated 2026-12-01)</sub>
+**2 merged · 21 in review · 11 projects** <sub>(updated 2026-12-01)</sub>
 
 | Project | Merged | In review | Recent work |
 |---|:---:|:---:|---|
 | [morluto/rea](https://github.com/morluto/rea) | 2 | 0 | ✅ [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)<br>✅ [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123) |
-| [jjovalle99/postnatal-pulse](https://github.com/jjovalle99/postnatal-pulse) | 1 | 0 | ✅ [Complete fixture SSE contract, Send PDF, modal a11y, demo gating](https://github.com/jjovalle99/postnatal-pulse/pull/1) |
-| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 4 | 🔍 [fix(code_execution): exclude deferred and hosted-refused tools from execute_code schema](https://github.com/NousResearch/hermes-agent/pull/161905)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536)<br>🔍 [fix(kanban): keep a scratch workspace until its worker has exited](https://github.com/NousResearch/hermes-agent/pull/161527) |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 5 | 🔍 [fix(process): register an owned child's group before it execs](https://github.com/NousResearch/hermes-agent/pull/162238)<br>🔍 [fix(kanban): keep a scratch workspace until its worker has exited](https://github.com/NousResearch/hermes-agent/pull/161527)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536) |
+| [anomalyco/opencode](https://github.com/anomalyco/opencode) | 0 | 3 | 🔍 [fix(core): start persistent terminal shells as login shells](https://github.com/anomalyco/opencode/pull/67462)<br>🔍 [fix(ai): drop NUL bytes before a provider request](https://github.com/anomalyco/opencode/pull/67156)<br>🔍 [fix(core): keep an agent when one permission rule is invalid](https://github.com/anomalyco/opencode/pull/67157) |
 | [JuliaComputing/JuliaHub.jl](https://github.com/JuliaComputing/JuliaHub.jl) | 0 | 3 | 🔍 [Show that memory in Job inputs is per vCPU](https://github.com/JuliaComputing/JuliaHub.jl/pull/197)<br>🔍 [fix: add maxtime to wait_job and improve exposed job startup/error handling](https://github.com/JuliaComputing/JuliaHub.jl/pull/196)<br>🔍 [Add experimental registry sync API](https://github.com/JuliaComputing/JuliaHub.jl/pull/194) |
-| [anomalyco/opencode](https://github.com/anomalyco/opencode) | 0 | 2 | 🔍 [fix(ai): drop NUL bytes before a provider request](https://github.com/anomalyco/opencode/pull/67156)<br>🔍 [fix(core): keep an agent when one permission rule is invalid](https://github.com/anomalyco/opencode/pull/67157) |
-| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 2 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 0 | 1 | 🔍 [Replace dead Go shell tutorial link](https://github.com/codecrafters-io/build-your-own-x/pull/2128) |
+| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 3 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [Require joint linearity before inlining an SCC as a linear system](https://github.com/JuliaComputing/StateSelection.jl/pull/200)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
+| [EnzymeAD/Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl) | 0 | 2 | 🔍 [Fix splatting a Set (or other non-indexable iterable) in a differentiated function](https://github.com/EnzymeAD/Enzyme.jl/pull/4149)<br>🔍 [Fix hvcat_fill! reverse rule for complex entries and batch width > 1](https://github.com/EnzymeAD/Enzyme.jl/pull/4148) |
 | [JuliaDebug/JuliaInterpreter.jl](https://github.com/JuliaDebug/JuliaInterpreter.jl) | 0 | 1 | 🔍 [Make breakpoint signatures apply to the call, not only the method](https://github.com/JuliaDebug/JuliaInterpreter.jl/pull/798) |
+| [JuliaLang/julia](https://github.com/JuliaLang/julia) | 0 | 1 | 🔍 [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383) |
+| [JuliaSymbolics/SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl) | 0 | 1 | 🔍 [fix: detect Int64 overflow in expand and retry with BigInt coefficients](https://github.com/JuliaSymbolics/SymbolicUtils.jl/pull/1211) |
+| [LuxDL/Lux.jl](https://github.com/LuxDL/Lux.jl) | 0 | 1 | 🔍 [fix(WeightNorm): pair dims with which_params order in initialparameters](https://github.com/LuxDL/Lux.jl/pull/1883) |
+| [SciML/NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl) | 0 | 1 | 🔍 [Fix the normal-form damped Jacobian cache for immutable JᵀJ](https://github.com/SciML/NonlinearSolve.jl/pull/1420) |
 <!-- oss:end -->
 
 ## Featured project
