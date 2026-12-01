@@ -1,96 +1,39 @@
-# Ambuj Agrawal
+# Hi, I'm Ambuj 👋
 
-**Head of AI Initiatives at Third Bridge Group Limited**
+Compiler and ML engineer in London with 16+ years of building products. I designed a high-performance programming language on the LLVM compiler architecture, and the UK Government awarded me an Exceptional Talent visa for my work in compiler design and machine learning.
 
-London, England, United Kingdom
+I now work on open-source **Julia tooling** — the interpreter, symbolic model compilation, and the JuliaHub client — and on **AI coding agents**.
 
-## Professional Overview
+**Open to contract and consulting work** on Julia, compilers, and LLM/agent systems. Reach me on [LinkedIn](https://www.linkedin.com/in/ambujagrawal/).
 
-Ambuj Agrawal is a distinguished technology leader and innovator at the intersection of artificial intelligence and workflow automation. As Head of AI Initiatives at Third Bridge Group Limited, he leads AI initiatives at the market-leading global investment research firm that serves over 1,000 investment firms with a team of 1,200+ employees across eight offices.
+## Open source
 
-With over 16 years of experience in technical and functional domains, Ambuj specializes in building products and frameworks across various AI and ML technologies.
+<!-- oss:start -->
+**3 merged · 16 in review · 8 projects** <sub>(updated 2026-12-01)</sub>
 
-## Current Roles \& Responsibilities
+| Project | Merged | In review | Recent work |
+|---|:---:|:---:|---|
+| [morluto/rea](https://github.com/morluto/rea) | 2 | 0 | ✅ [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)<br>✅ [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123) |
+| [jjovalle99/postnatal-pulse](https://github.com/jjovalle99/postnatal-pulse) | 1 | 0 | ✅ [Complete fixture SSE contract, Send PDF, modal a11y, demo gating](https://github.com/jjovalle99/postnatal-pulse/pull/1) |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 5 | 🔍 [fix(code_execution): exclude deferred and hosted-refused tools from execute_code schema](https://github.com/NousResearch/hermes-agent/pull/161905)<br>🔍 [fix(node): honor HERMES_NODE and PATH fallback in find_node_executable](https://github.com/NousResearch/hermes-agent/pull/161900)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536) |
+| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 4 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [fix: check numerator of `BSImpl.Div` in `MaybeZeroQueryFn`](https://github.com/JuliaComputing/StateSelection.jl/pull/195)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
+| [JuliaComputing/JuliaHub.jl](https://github.com/JuliaComputing/JuliaHub.jl) | 0 | 3 | 🔍 [fix: add maxtime to wait_job and improve exposed job startup/error handling](https://github.com/JuliaComputing/JuliaHub.jl/pull/196)<br>🔍 [Show that memory in Job inputs is per vCPU](https://github.com/JuliaComputing/JuliaHub.jl/pull/197)<br>🔍 [Add experimental registry sync API](https://github.com/JuliaComputing/JuliaHub.jl/pull/194) |
+| [anomalyco/opencode](https://github.com/anomalyco/opencode) | 0 | 2 | 🔍 [fix(ai): drop NUL bytes before a provider request](https://github.com/anomalyco/opencode/pull/67156)<br>🔍 [fix(core): keep an agent when one permission rule is invalid](https://github.com/anomalyco/opencode/pull/67157) |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 0 | 1 | 🔍 [Replace dead Go shell tutorial link](https://github.com/codecrafters-io/build-your-own-x/pull/2128) |
+| [JuliaDebug/JuliaInterpreter.jl](https://github.com/JuliaDebug/JuliaInterpreter.jl) | 0 | 1 | 🔍 [Make breakpoint signatures apply to the call, not only the method](https://github.com/JuliaDebug/JuliaInterpreter.jl/pull/798) |
+<!-- oss:end -->
 
-**Head of AI Initiatives - Third Bridge Group Limited** (2021 - Present)
+## What I've built
 
-- Leading AI transformation at a global investment research firm
-- Developing AI strategies for investment decision-making platforms
+- **A programming language** for high-performance communication, compiled with LLVM.
+- **Process-automation platforms** for large financial-services clients.
+- **Real-time analytics** for banking fraud detection and e-commerce.
+- **AI at scale:** previously Head of AI Initiatives at Third Bridge, a global investment-research firm. Founded ToGenAI, focused on AI safety and alignment.
 
-**Founder and CEO - ToGenAI** (2024)
+## Writing and speaking
 
-- Founded company focused on AI safety and alignment
-- Developing solutions to ensure AI develops safely and beneficially for humanity
+- *LLM Development and AI Ethics* (2025), a 236-page guide to LLMs, AI safety and governance
+- *No Code AI*, and books on enterprise automation with Python
+- Talks at Money2020 Europe, Fin.Techsummit Europe, Future of Work Summit London, and Automation Summit Paris
 
-**Startup Mentor - Startup World Cup** (2025)
-
-- Mentoring startups in the world's \#1 startup pitch competition
-- Supporting emerging technology companies globally
-
-
-## Notable Achievements
-
-**Awards \& Recognition:**
-
-- Multiple innovation awards from prestigious institutions including Citibank, Imperial College London, Ministry of Justice UK, and Bristol University
-- One of the youngest recipients of the "Exceptional Talent Visa in Digital Technology" by the UK Government for expertise in Compiler Design and Machine Learning
-
-**Leadership Experience:**
-
-- Worked in the role of CEO and CTO for a variety of startups
-- Experienced GTM leader for SAAS product and startups 
-- Led multiple parallel initiatives with managers, independent contributors, and consultants
-
-**Technical Accomplishments:**
-
-- Developed high performance communication programming language using LLVM complier architecture
-- Developed end to end process automation platforms for large financial services clients
-- Created analytics frameworks for real-time banking fraud detection and e-commerce platforms
-
-
-## Published Works
-
-**Latest Publication:**
-"LLM Development and AI Ethics: A guide to AI safety, governance, generative AI, LLM, prompt engineering and AGI" (2025)
-
-- 236-page comprehensive guide covering foundational AI concepts to cutting-edge LLMs
-- Focuses on AI safety initiatives, governance frameworks, and ethical AI development
-- Available globally via Amazon with Kindle version
-
-**Previous Works:**
-
-- Author of books on enterprise automation using Python
-- Author of "No Code AI"
-
-
-## Speaking Engagements
-
-Ambuj has been one of the youngest speakers at major international conferences:
-
-- Money2020 Europe
-- Fin.Techsummit Europe
-- Future of Work Summit London
-- Automation Summit Paris
-
-His speaking topics primarily focus on "Automation and Future of Work" and AI-related themes.
-
-## Expertise Areas
-
-- Artificial Intelligence \& Machine Learning
-- AI Safety \& Alignment
-- Enterprise Automation
-- Compiler Design
-- Large Language Models (LLMs)
-- Prompt Engineering
-- AI Governance \& Ethics
-- Investment Technology
-- Agile Methodologies (Kanban, XP, BDD, TDD, Scrum)
-
-
-## Industry Impact
-
-In recent years, Ambuj has collaborated with CXOs to drive business success by developing mid and long-term product strategies, leveraging cutting-edge engineering innovations to achieve key performance indicators while seamlessly managing engineering and research organizations. His diverse experience spans industries from banking to telecoms to Media \& Content Platforms.
-
-
-
-
+Innovation awards from Citibank, Imperial College London, the UK Ministry of Justice, and the University of Bristol.
