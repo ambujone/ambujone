@@ -19,6 +19,8 @@ USER = "ambujone"
 README = os.path.join(os.path.dirname(__file__), "..", "README.md")
 START, END = "<!-- oss:start -->", "<!-- oss:end -->"
 RECENT_PER_PROJECT = 3
+# Organizations left out of the section for now.
+EXCLUDED_ORGS = ("JuliaComputing",)
 
 
 def search(query):
@@ -59,6 +61,7 @@ def repo_of(pr):
 
 def render():
     base = f"author:{USER} is:pr is:public -user:{USER}"
+    base += "".join(f" -org:{org}" for org in EXCLUDED_ORGS)
     merged = [pr for pr in search(base + " is:merged") if merged_by_other(pr)]
     open_ = search(base + " is:open")
     projects = {}
