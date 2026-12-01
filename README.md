@@ -12,16 +12,16 @@ I contribute to open-source **Julia compiler tooling** and **AI coding agents**.
 - **AI coding agents:** [opencode](https://github.com/anomalyco/opencode) and [hermes-agent](https://github.com/NousResearch/hermes-agent). Config resilience, clean provider requests and correct tool schemas.
 
 <!-- oss:start -->
-**3 merged · 16 in review · 8 projects** <sub>(updated 2026-12-01)</sub>
+**3 merged · 13 in review · 8 projects** <sub>(updated 2026-12-01)</sub>
 
 | Project | Merged | In review | Recent work |
 |---|:---:|:---:|---|
 | [morluto/rea](https://github.com/morluto/rea) | 2 | 0 | ✅ [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)<br>✅ [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123) |
 | [jjovalle99/postnatal-pulse](https://github.com/jjovalle99/postnatal-pulse) | 1 | 0 | ✅ [Complete fixture SSE contract, Send PDF, modal a11y, demo gating](https://github.com/jjovalle99/postnatal-pulse/pull/1) |
-| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 5 | 🔍 [fix(code_execution): exclude deferred and hosted-refused tools from execute_code schema](https://github.com/NousResearch/hermes-agent/pull/161905)<br>🔍 [fix(node): honor HERMES_NODE and PATH fallback in find_node_executable](https://github.com/NousResearch/hermes-agent/pull/161900)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536) |
-| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 4 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [fix: check numerator of `BSImpl.Div` in `MaybeZeroQueryFn`](https://github.com/JuliaComputing/StateSelection.jl/pull/195)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 0 | 4 | 🔍 [fix(code_execution): exclude deferred and hosted-refused tools from execute_code schema](https://github.com/NousResearch/hermes-agent/pull/161905)<br>🔍 [fix(providers): keep attribution headers on a named providers entry](https://github.com/NousResearch/hermes-agent/pull/161536)<br>🔍 [fix(kanban): keep a scratch workspace until its worker has exited](https://github.com/NousResearch/hermes-agent/pull/161527) |
 | [JuliaComputing/JuliaHub.jl](https://github.com/JuliaComputing/JuliaHub.jl) | 0 | 3 | 🔍 [Show that memory in Job inputs is per vCPU](https://github.com/JuliaComputing/JuliaHub.jl/pull/197)<br>🔍 [fix: add maxtime to wait_job and improve exposed job startup/error handling](https://github.com/JuliaComputing/JuliaHub.jl/pull/196)<br>🔍 [Add experimental registry sync API](https://github.com/JuliaComputing/JuliaHub.jl/pull/194) |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | 0 | 2 | 🔍 [fix(ai): drop NUL bytes before a provider request](https://github.com/anomalyco/opencode/pull/67156)<br>🔍 [fix(core): keep an agent when one permission rule is invalid](https://github.com/anomalyco/opencode/pull/67157) |
+| [JuliaComputing/StateSelection.jl](https://github.com/JuliaComputing/StateSelection.jl) | 0 | 2 | 🔍 [fix(ModelingToolkitTearing): use per-site LinearCache for inline linear SCCs](https://github.com/JuliaComputing/StateSelection.jl/pull/196)<br>🔍 [Continue Bareiss factorization in BigInt after integer overflow](https://github.com/JuliaComputing/StateSelection.jl/pull/194) |
 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 0 | 1 | 🔍 [Replace dead Go shell tutorial link](https://github.com/codecrafters-io/build-your-own-x/pull/2128) |
 | [JuliaDebug/JuliaInterpreter.jl](https://github.com/JuliaDebug/JuliaInterpreter.jl) | 0 | 1 | 🔍 [Make breakpoint signatures apply to the call, not only the method](https://github.com/JuliaDebug/JuliaInterpreter.jl/pull/798) |
 <!-- oss:end -->
@@ -32,6 +32,7 @@ I contribute to open-source **Julia compiler tooling** and **AI coding agents**.
 
 ## Experience
 
+- **Independent AI Engineer and Open-Source Contributor** (Nov 2026 – present). I contribute to the projects above and take on contract and consulting work.
 - **Founder, GenMB** (2026). Built an AI app builder with a multi-stage LLM code-generation pipeline and self-healing error recovery, reaching 95% first-generation success. It also had a DAG workflow builder, agents and MCP connectors. GenMB's assets were acquired.
 - **Head of AI Initiatives, Third Bridge** (2021–2026). Built RAG search over 65,000+ company records, cutting research time by an estimated 55%. Built agent observability that cut incident investigation time by 70%, and co-invented a patented value-chain graph.
 - **AI Advisor, Rakuten Mobile** (2024). Delivered predictive analytics and customer-service automation that lifted retention KPIs by 14%.
