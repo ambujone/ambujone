@@ -1,6 +1,6 @@
 # Hi, I'm Ambuj 👋
 
-I contribute to open-source **compilers** (the Julia compiler and its LLVM code generation) and **AI agents** (opencode, hermes-agent). I started in compilers, extending LLVM and Clang for custom hardware, then spent a decade shipping production AI. I was Head of AI at Third Bridge and founded GenMB, whose assets were acquired. I'm also a co-inventor on a U.S. patent and the author of four books.
+I contribute to open-source **compilers** (LLVM, and now the Julia compiler) and **AI agents** (opencode, hermes-agent). I started in compilers, extending LLVM and Clang for custom hardware, then spent a decade shipping production AI. I was Head of AI at Third Bridge and founded GenMB, whose assets were acquired. I'm also a co-inventor on a U.S. patent and the author of four books.
 
 **Open to contract and consulting work** on compilers, AI agents and LLM systems, and Julia. Reach me on [LinkedIn](https://www.linkedin.com/in/ambujagrawal/).
 
