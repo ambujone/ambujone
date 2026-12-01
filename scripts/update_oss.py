@@ -2,7 +2,8 @@
 """Regenerate the open-source section of README.md from GitHub.
 
 Lists public pull requests by the profile owner in repositories they do not own,
-grouped by project: merged PRs and PRs still open. Closed, unmerged PRs are left out.
+grouped by project: merged PRs and PRs still open. Closed, unmerged PRs are left out,
+and a PR counts as merged only when someone other than the profile owner merged it.
 Uses GITHUB_TOKEN when set (higher rate limit); works without it.
 """
 
@@ -38,13 +39,27 @@ def search(query):
         page += 1
 
 
+def api(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req) as resp:
+        return json.load(resp)
+
+
+def merged_by_other(pr):
+    merged_by = api(pr["pull_request"]["url"]).get("merged_by") or {}
+    return merged_by.get("login") != USER
+
+
 def repo_of(pr):
     return pr["repository_url"].removeprefix("https://api.github.com/repos/")
 
 
 def render():
     base = f"author:{USER} is:pr is:public -user:{USER}"
-    merged = search(base + " is:merged")
+    merged = [pr for pr in search(base + " is:merged") if merged_by_other(pr)]
     open_ = search(base + " is:open")
     projects = {}
     for state, prs in (("merged", merged), ("open", open_)):
