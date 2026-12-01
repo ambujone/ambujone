@@ -1,0 +1,28 @@
+name: Update open-source section
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate README section
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_oss.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then exit 0; fi
+          # Skip commits that only change the "updated" date.
+          if [ "$(git diff -U0 | grep -E '^[-+][^-+]' | grep -vc 'updated [0-9-]*')" = "0" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update open-source contributions"
+          git push
