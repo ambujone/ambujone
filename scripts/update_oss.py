@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate the open-source section of README.md from GitHub.
 
-Lists public pull requests by the profile owner in repositories they do not own,
-grouped by project: merged PRs and PRs still open. Closed, unmerged PRs are left out,
-and a PR counts as merged only when someone other than the profile owner merged it.
+Lists the profile owner's merged pull requests in repositories they do not own,
+grouped by project, and links to the open ones. A PR counts as merged only when
+someone other than the profile owner merged it.
 Uses GITHUB_TOKEN when set (higher rate limit); works without it.
 """
 
@@ -18,7 +18,6 @@ import urllib.request
 USER = "ambujone"
 README = os.path.join(os.path.dirname(__file__), "..", "README.md")
 START, END = "<!-- oss:start -->", "<!-- oss:end -->"
-RECENT_PER_PROJECT = 3
 # Organizations left out of the section for now.
 EXCLUDED_ORGS = ("JuliaComputing",)
 
@@ -63,35 +62,24 @@ def render():
     base = f"author:{USER} is:pr is:public -user:{USER}"
     base += "".join(f" -org:{org}" for org in EXCLUDED_ORGS)
     merged = [pr for pr in search(base + " is:merged") if merged_by_other(pr)]
-    open_ = search(base + " is:open")
     projects = {}
-    for state, prs in (("merged", merged), ("open", open_)):
-        for pr in prs:
-            p = projects.setdefault(repo_of(pr), {"merged": [], "open": []})
-            p[state].append(pr)
-    order = sorted(projects, key=lambda r: (-len(projects[r]["merged"]), -len(projects[r]["open"]), r.lower()))
-
-    def link(pr):
-        title = pr["title"].replace("|", "\\|")
-        return f"[{title}]({pr['html_url']})"
+    for pr in merged:
+        projects.setdefault(repo_of(pr), []).append(pr)
+    order = sorted(projects, key=lambda r: (-len(projects[r]), r.lower()))
 
     today = datetime.date.today().isoformat()
     lines = [
-        f"**{len(merged)} merged · {len(open_)} in review · {len(projects)} projects** "
+        f"{len(merged)} pull requests merged by maintainers in {len(projects)} projects "
         f"<sub>(updated {today})</sub>",
-        "",
-        "| Project | Merged | In review | Recent work |",
-        "|---|:---:|:---:|---|",
     ]
     for r in order:
-        p = projects[r]
-        recent = (p["merged"] + p["open"])[:RECENT_PER_PROJECT]
-        marks = [("✅ " if pr in p["merged"] else "🔍 ") + link(pr) for pr in recent]
-        lines.append(
-            f"| [{r}](https://github.com/{r}) | {len(p['merged'])} | {len(p['open'])} | "
-            + "<br>".join(marks)
-            + " |"
-        )
+        lines += ["", f"**[{r}](https://github.com/{r})**", ""]
+        for pr in projects[r]:
+            lines.append(f"- [{pr['title']}]({pr['html_url']})")
+    open_url = "https://github.com/search?q=" + urllib.parse.quote(
+        f"author:{USER} is:pr is:open -user:{USER}"
+    ) + "&type=pullrequests"
+    lines += ["", f"Pull requests still in review are [listed on GitHub]({open_url})."]
     return "\n".join(lines)
 
 
