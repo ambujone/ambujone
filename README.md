@@ -8,12 +8,12 @@ I contribute to open-source **compilers** (LLVM, and now the Julia compiler) and
 
 Recent fixes merged upstream:
 
-- **LLVM:** two miscompiles, one where a cached negation could add poison and one where a switch lookup table was one entry short, and two InstCombine crashes when a value comes from an `invoke` or `callbr`.
+- **LLVM:** three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and two InstCombine crashes when a value comes from an `invoke` or `callbr`.
 - **Julia compiler:** a codegen crash in `ccall` returning a field-less mutable struct, a segfault in `which(Tuple{})`, and `sizeof(Type{T})` throwing again as it did in 1.13.
 - **rea:** two fixes to how `rea setup` registers coding-agent clients.
 
 <!-- oss:start -->
-9 pull requests merged by maintainers in 3 projects <sub>(updated 2026-12-02)</sub>
+10 pull requests merged by maintainers in 3 projects <sub>(updated 2026-12-02)</sub>
 
 **[JuliaLang/julia](https://github.com/JuliaLang/julia)**
 
@@ -23,6 +23,7 @@ Recent fixes merged upstream:
 
 **[llvm/llvm-project](https://github.com/llvm/llvm-project)**
 
+- [[InstCombine] Don't widen lanes when moving logic op out of bitcasts](https://github.com/llvm/llvm-project/pull/248056)
 - [[SimplifyCFG] Count the maximum index when growing a full-range lookup table](https://github.com/llvm/llvm-project/pull/247941)
 - [[SimplifyLibCalls] Fix the insertion point of sincospi calls](https://github.com/llvm/llvm-project/pull/247928)
 - [[InstCombine] Fix scalarizePHI for phi inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/247678)
