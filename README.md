@@ -1,19 +1,29 @@
 # Hi, I'm Ambuj
 
-I contribute to open-source **compilers** (LLVM, and now the Julia compiler) and **AI agents** (opencode, hermes-agent). I started in compilers, extending LLVM and Clang for custom hardware, then spent a decade shipping production AI. I was Head of AI at Third Bridge and founded GenMB, whose assets were acquired. I'm also a co-inventor on a U.S. patent and the author of four books.
+I contribute to open-source **compilers** (LLVM and the Julia compiler) and **AI agent tooling** (rea, with fixes in review at opencode and hermes-agent). I started in compilers, extending LLVM and Clang for custom hardware, then spent a decade shipping production AI. I was Head of AI at Third Bridge and founded GenMB, whose assets were acquired. I'm also a co-inventor on a U.S. patent and the author of four books.
 
 **Open to contract and consulting work** on compilers, AI agents and LLM systems, and Julia. Reach me on [LinkedIn](https://www.linkedin.com/in/ambujagrawal/).
 
 ## Open source
 
-Recent fixes merged upstream:
+Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test.
 
-- **LLVM:** three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and two InstCombine crashes when a value comes from an `invoke` or `callbr`.
+- **LLVM:** three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and four crashes in InstCombine, SimplifyLibCalls and FunctionAttrs, most of them when a value comes from an `invoke` or `callbr`.
 - **Julia compiler:** a codegen crash in `ccall` returning a field-less mutable struct, a segfault in `which(Tuple{})`, and `sizeof(Type{T})` throwing again as it did in 1.13.
-- **rea:** two fixes to how `rea setup` registers coding-agent clients.
+- **Also merged:** a panic in ty (Astral's Python type checker), a load failure in Enzyme.jl, a constant-folding fix in SymbolicUtils.jl and two setup fixes in rea.
 
 <!-- oss:start -->
-10 pull requests merged by maintainers in 3 projects <sub>(updated 2026-12-02)</sub>
+15 pull requests merged by maintainers in 6 projects <sub>(updated 2026-12-03)</sub>
+
+**[llvm/llvm-project](https://github.com/llvm/llvm-project)**
+
+- [[InstCombine] Fix phi slicing for inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/248106)
+- [[FunctionAttrs] Check for overflow when shifting callee initializes ranges](https://github.com/llvm/llvm-project/pull/247677)
+- [[InstCombine] Don't widen lanes when moving logic op out of bitcasts](https://github.com/llvm/llvm-project/pull/248056)
+- [[SimplifyCFG] Count the maximum index when growing a full-range lookup table](https://github.com/llvm/llvm-project/pull/247941)
+- [[SimplifyLibCalls] Fix the insertion point of sincospi calls](https://github.com/llvm/llvm-project/pull/247928)
+- [[InstCombine] Fix scalarizePHI for phi inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/247678)
+- [[InstCombine] Cache Negator results per nsw flag](https://github.com/llvm/llvm-project/pull/247927)
 
 **[JuliaLang/julia](https://github.com/JuliaLang/julia)**
 
@@ -21,20 +31,22 @@ Recent fixes merged upstream:
 - [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383)
 - [Fix segfault in `which(Tuple{})`](https://github.com/JuliaLang/julia/pull/65393)
 
-**[llvm/llvm-project](https://github.com/llvm/llvm-project)**
-
-- [[InstCombine] Don't widen lanes when moving logic op out of bitcasts](https://github.com/llvm/llvm-project/pull/248056)
-- [[SimplifyCFG] Count the maximum index when growing a full-range lookup table](https://github.com/llvm/llvm-project/pull/247941)
-- [[SimplifyLibCalls] Fix the insertion point of sincospi calls](https://github.com/llvm/llvm-project/pull/247928)
-- [[InstCombine] Fix scalarizePHI for phi inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/247678)
-- [[InstCombine] Cache Negator results per nsw flag](https://github.com/llvm/llvm-project/pull/247927)
-
 **[morluto/rea](https://github.com/morluto/rea)**
 
 - [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)
 - [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123)
 
-Pull requests still in review are [listed on GitHub](https://github.com/search?q=author%3Aambujone%20is%3Apr%20is%3Aopen%20-user%3Aambujone&type=pullrequests).
+**[astral-sh/ruff](https://github.com/astral-sh/ruff)**
+
+- [[ty] Report IPython escape commands in type expressions instead of panicking](https://github.com/astral-sh/ruff/pull/31238)
+
+**[EnzymeAD/Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl)**
+
+- [Fix `UndefVarError: vaEltypes not defined` when Enzyme is loaded without a package image](https://github.com/EnzymeAD/Enzyme.jl/pull/4151)
+
+**[JuliaSymbolics/SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl)**
+
+- [fix: constant fold the top-level call in `IRSubstituter`](https://github.com/JuliaSymbolics/SymbolicUtils.jl/pull/1215)
 <!-- oss:end -->
 
 ## Featured project
