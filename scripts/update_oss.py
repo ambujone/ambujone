@@ -2,7 +2,7 @@
 """Regenerate the open-source section of README.md from GitHub.
 
 Lists the profile owner's merged pull requests in repositories they do not own,
-grouped by project, and links to the open ones. A PR counts as merged only when
+grouped by project. A PR counts as merged only when
 someone other than the profile owner merged it.
 Uses GITHUB_TOKEN when set (higher rate limit); works without it.
 """
@@ -76,10 +76,6 @@ def render():
         lines += ["", f"**[{r}](https://github.com/{r})**", ""]
         for pr in projects[r]:
             lines.append(f"- [{pr['title']}]({pr['html_url']})")
-    open_url = "https://github.com/search?q=" + urllib.parse.quote(
-        f"author:{USER} is:pr is:open -user:{USER}"
-    ) + "&type=pullrequests"
-    lines += ["", f"Pull requests still in review are [listed on GitHub]({open_url})."]
     return "\n".join(lines)
 
 
