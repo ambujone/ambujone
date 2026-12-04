@@ -4,6 +4,11 @@ I contribute to open-source **compilers** (LLVM and the Julia compiler) and **AI
 
 **Open to contract and consulting work** on compilers, AI agents and LLM systems, and Julia. Reach me on [LinkedIn](https://www.linkedin.com/in/ambujagrawal/).
 
+## Projects
+
+- **[irsmith](https://github.com/ambujone/irsmith):** an MCP server that lets coding agents debug LLVM, clang, MLIR and CIRCT crashes with your own builds. It shrinks a crash to a minimal reproducer, shows which pass broke the IR, bisects and finds duplicate issues. `uvx irsmith`
+- **[frugl](https://github.com/ambujone/frugl):** a small language and compiler in Rust for training tiny GPT models on a CPU. It derives the backward pass, plans the memory and emits plain C. [Train one in your browser.](https://ambujone.github.io/frugl/)
+
 ## Open source
 
 Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test.
