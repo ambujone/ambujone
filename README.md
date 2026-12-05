@@ -1,24 +1,64 @@
-# Hi, I'm Ambuj
+<h1 align="center">Ambuj A.</h1>
 
-I contribute to open-source **compilers** (LLVM and the Julia compiler) and **AI agent tooling** (rea, with fixes in review at opencode and hermes-agent). I started in compilers, extending LLVM and Clang for custom hardware, then spent a decade shipping production AI. I was Head of AI at Third Bridge and founded GenMB, whose assets were acquired. I'm also a co-inventor on a U.S. patent and the author of four books.
+<p align="center"><b>Compiler engineer.</b> I find out why optimizers produce wrong code and fix it at the root,<br>in LLVM and the Julia compiler. I also build compilers and AI agent tools of my own.</p>
 
-**Open to contract and consulting work** on compilers, AI agents and LLM systems, and Julia. Reach me on [LinkedIn](https://www.linkedin.com/in/ambujagrawal/).
+<p align="center">
+<a href="https://ambujone.github.io/frugl/"><b>Train a GPT in your browser</b></a> &nbsp;·&nbsp;
+<a href="https://www.linkedin.com/in/ambujagrawal/">LinkedIn</a> &nbsp;·&nbsp;
+Open to contract and consulting work
+</p>
 
-## Projects
+<table align="center">
+<tr>
+<td align="center"><b>16</b><br><sub>PRs merged upstream</sub></td>
+<td align="center"><b>7</b><br><sub>LLVM miscompile and<br>crash fixes</sub></td>
+<td align="center"><b>10 years</b><br><sub>shipping<br>production AI</sub></td>
+<td align="center"><b>1</b><br><sub>US patent</sub></td>
+<td align="center"><b>4</b><br><sub>books</sub></td>
+</tr>
+</table>
 
-- **[irsmith](https://github.com/ambujone/irsmith):** an MCP server that lets coding agents debug LLVM, clang, MLIR and CIRCT crashes with your own builds. It shrinks a crash to a minimal reproducer, shows which pass broke the IR, bisects and finds duplicate issues. `uvx irsmith`
-- **[frugl](https://github.com/ambujone/frugl):** a small language and compiler in Rust for training tiny GPT models on a CPU. It derives the backward pass, plans the memory and emits plain C. [Train one in your browser.](https://ambujone.github.io/frugl/)
+## What I'm building
 
-## Open source
+### [frugl](https://github.com/ambujone/frugl): a compiler that trains GPT models on a laptop CPU
 
-Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test.
+You write the model, the loss and the optimizer. frugl derives the backward pass, plans every byte of memory the training step needs and emits one C file. This is the whole attention layer of its GPT-2:
 
-- **LLVM:** three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and four crashes in InstCombine, SimplifyLibCalls and FunctionAttrs, most of them when a value comes from an `invoke` or `callbr`.
-- **Julia compiler:** a codegen crash in `ccall` returning a field-less mutable struct, a segfault in `which(Tuple{})`, and `sizeof(Type{T})` throwing again as it did in 1.13.
-- **Also merged:** a panic in ty (Astral's Python type checker), a load failure in Enzyme.jl, a constant-folding fix in SymbolicUtils.jl and two setup fixes in rea.
+```rust
+fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
+  let q = qkv[:, :, 0:C    ].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
+  let k = qkv[:, :, C:2*C  ].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
+  let v = qkv[:, :, 2*C:3*C].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
+  let p = softmax(causal_mask(q @ k.T * (1.0 / sqrt(HS))), -1);
+  return (p @ v).permute(0, 2, 1, 3).reshape(B, T, C);
+}
+```
+
+- Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Validation loss fell from 10.85 to 2.13 and it writes short children's stories.
+- Plans a GPT-2 124M training step in 1.93 GiB of memory. With the GPT-2 weights loaded, it matches the logits, loss and gradients that llm.c checks its own trainer against.
+- Give it a memory budget and it recomputes activations instead of storing them, picking the plan with the least extra work.
+- About 17,000 lines of Rust with no third-party crates. Working on now: a Metal GPU backend.
+
+### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
+
+It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One run on a real InstCombine crash:
+
+```
+run               0.1s  SIGABRT, assertion at Value.cpp:519, pass instcombine
+reduce           40.0s  154 -> 53 lines, same crash signature in 3 of 3 checks
+diff_passes       0.1s  192 passes finished before the crash
+find_duplicates   7.3s  #173177 0.91 closed  [InstCombine] Assertion `New->getType() == getType() ...
+                        #248279 0.87 open    [InstCombine] Assertion `New->getType() == getType() ...
+```
+
+`uvx irsmith` · listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=irsmith)
+
+## Merged upstream
+
+Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test. In LLVM that meant three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and four crashes, most of them when a value comes from an `invoke` or `callbr`.
 
 <!-- oss:start -->
-15 pull requests merged by maintainers in 6 projects <sub>(updated 2026-12-03)</sub>
+16 pull requests merged by maintainers in 7 projects <sub>(updated 2026-12-05)</sub>
 
 **[llvm/llvm-project](https://github.com/llvm/llvm-project)**
 
@@ -33,8 +73,8 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 **[JuliaLang/julia](https://github.com/JuliaLang/julia)**
 
 - [Make `sizeof(Type{T})` throw again](https://github.com/JuliaLang/julia/pull/65394)
-- [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383)
 - [Fix segfault in `which(Tuple{})`](https://github.com/JuliaLang/julia/pull/65393)
+- [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383)
 
 **[morluto/rea](https://github.com/morluto/rea)**
 
@@ -52,34 +92,27 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 **[JuliaSymbolics/SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl)**
 
 - [fix: constant fold the top-level call in `IRSubstituter`](https://github.com/JuliaSymbolics/SymbolicUtils.jl/pull/1215)
+
+**[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)**
+
+- [fix(file-tools): read_file on an open SQLite database keeps the process's locks](https://github.com/NousResearch/hermes-agent/pull/162974)
 <!-- oss:end -->
 
-## Featured project
+## Before this
 
-**[offline-app-doctor](https://github.com/ambujone/offline-app-doctor)** won the Localhost On-Device Agent Competition (2026). It is an autonomous on-device agent that repairs broken web apps fully offline, in a render → see → recall → heal → verify → remember loop on Chromium, Ollama and Cognee.
+- **Independent AI engineer and open-source contributor** (Nov 2026 – present): the work above, plus contract and consulting work.
+- **Founder, GenMB** (2026): an AI app builder with a multi-stage LLM code-generation pipeline and self-healing error recovery, reaching 95% first-generation success. GenMB's assets were acquired.
+- **Head of AI Initiatives, Third Bridge** (2021–2026): RAG search over 65,000+ company records, cutting research time by an estimated 55%. Agent observability that cut incident investigation time by 70%. Co-inventor of a patented value-chain graph.
+- **Founder and CEO, ZappyAI** (2017–2021): process-mining ML, from prototype to 8 enterprise clients.
+- **Front Office Developer, Citi** (2016–2017): a real-time pricing and risk engine for multi-asset derivatives.
+- **LLVM Compiler Engineer, Blu Wireless** (2015): a MIPS cross-compiler with custom instructions on the LLVM backend and Clang front end.
 
-## Experience
-
-- **Independent AI Engineer and Open-Source Contributor** (Nov 2026 – present). I contribute to the projects above and take on contract and consulting work.
-- **Founder, GenMB** (2026). Built an AI app builder with a multi-stage LLM code-generation pipeline and self-healing error recovery, reaching 95% first-generation success. It also had a DAG workflow builder, agents and MCP connectors. GenMB's assets were acquired.
-- **Head of AI Initiatives, Third Bridge** (2021–2026). Built RAG search over 65,000+ company records, cutting research time by an estimated 55%. Built agent observability that cut incident investigation time by 70%, and co-invented a patented value-chain graph.
-- **Founder and CEO, ZappyAI** (2017–2021). Built process-mining ML, taken from prototype to 8 enterprise clients.
-- **Front Office Developer, Citi** (2016–2017). Built a real-time pricing and risk engine for multi-asset derivatives.
-- **LLVM Compiler Engineer, Blu Wireless** (2015). Built a MIPS cross-compiler with custom instructions on the LLVM backend and Clang front end.
-
-## Patent and books
+## Patent, books and awards
 
 - U.S. patent [US12242521B2](https://patents.google.com/patent/US12242521B2/en), *Dynamic interactive graphing for attributes* (co-inventor)
-- [*Building Software with Vibe Coding*](https://www.amazon.com/dp/9378544320) (2026)
-- [*LLM Development and AI Ethics*](https://www.amazon.com/dp/B0F3CCLTBB) (2025)
-- [*No-Code Artificial Intelligence*](https://www.amazon.com/dp/9355513496) (2023)
-- [*Enterprise Automation with Python*](https://www.amazon.com/dp/935551137X) (2022)
-
-All books on my [Amazon author page](https://www.amazon.com/stores/author/B0B96QNH9S).
-
-## Recognition
-
-- Winner, Localhost On-Device Agent Competition (2026) and OpenClaw Buildathon (2026)
+- Books: [*Building Software with Vibe Coding*](https://www.amazon.com/dp/9378544320) (2026), [*LLM Development and AI Ethics*](https://www.amazon.com/dp/B0F3CCLTBB) (2025), [*No-Code Artificial Intelligence*](https://www.amazon.com/dp/9355513496) (2023) and [*Enterprise Automation with Python*](https://www.amazon.com/dp/935551137X) (2022). See my [author page](https://www.amazon.com/stores/author/B0B96QNH9S).
+- Winner, Localhost On-Device Agent Competition (2026) with [offline-app-doctor](https://github.com/ambujone/offline-app-doctor), an agent that repairs broken web apps fully offline
+- Winner, OpenClaw Buildathon (2026)
 - UK Exceptional Talent Visa in Digital Technology, for machine learning and compiler design
 - Most Disruptive Award, UK Ministry of Justice, for algorithms that help courts deliver justice faster
 - University of Bristol, BEng Computer Science and Electronics: First Class Honours, ranked first in the course
