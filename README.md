@@ -14,6 +14,8 @@ Open to contract and consulting work
 
 ### [frugl](https://github.com/ambujone/frugl): a compiler that trains GPT models on a laptop CPU
 
+<img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
+
 You write the model, the loss and the optimizer. frugl derives the backward pass, plans every byte of memory the training step needs and emits one C file. This is the whole attention layer of its GPT-2:
 
 ```rust
