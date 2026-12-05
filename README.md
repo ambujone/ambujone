@@ -46,7 +46,7 @@ It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproduce
 Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test. In LLVM that meant three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and four crashes, most of them when a value comes from an `invoke` or `callbr`.
 
 <!-- oss:start -->
-16 pull requests merged by maintainers in 7 projects <sub>(updated 2026-12-05)</sub>
+17 pull requests merged by maintainers in 8 projects <sub>(updated 2026-12-05)</sub>
 
 **[llvm/llvm-project](https://github.com/llvm/llvm-project)**
 
@@ -84,6 +84,10 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)**
 
 - [fix(file-tools): read_file on an open SQLite database keeps the process's locks](https://github.com/NousResearch/hermes-agent/pull/162974)
+
+**[SciML/NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl)**
+
+- [Fix the normal-form damped Jacobian cache for immutable JᵀJ](https://github.com/SciML/NonlinearSolve.jl/pull/1420)
 <!-- oss:end -->
 
 ## Before this
