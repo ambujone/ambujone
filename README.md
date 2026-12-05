@@ -35,15 +35,9 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
-It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One run on a real InstCombine crash:
+It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One run on a real InstCombine crash, sped up:
 
-```
-run               0.1s  SIGABRT, assertion at Value.cpp:519, pass instcombine
-reduce           40.0s  154 -> 53 lines, same crash signature in 3 of 3 checks
-diff_passes       0.1s  192 passes finished before the crash
-find_duplicates   7.3s  #173177 0.91 closed  [InstCombine] Assertion `New->getType() == getType() ...
-                        #248279 0.87 open    [InstCombine] Assertion `New->getType() == getType() ...
-```
+<img src="assets/irsmith-demo.svg" width="860" alt="irsmith driven over MCP on llvm/llvm-project#248279, played 4x faster: run finds the InstCombine assertion, reduce shrinks the input from 154 to 53 lines in 40.0 s, diff_passes shows the last pass that finished and find_duplicates ranks #173177 at 0.91 and #248279 at 0.87">
 
 `uvx irsmith` · listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=irsmith)
 
