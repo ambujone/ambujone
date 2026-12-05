@@ -16,7 +16,7 @@ Open to contract and consulting work
 
 <img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
 
-You write the model, the loss and the optimizer. frugl derives the backward pass, plans every byte of memory the training step needs and emits one C file. This is the whole attention layer of its GPT-2:
+You write the model, the loss and the optimizer. frugl derives the backward pass, plans every buffer of the training step ahead of time and emits C. This is the whole attention layer of its GPT-2:
 
 ```rust
 fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
@@ -30,8 +30,8 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 
 - Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Validation loss fell from 10.85 to 2.13 and it writes short children's stories.
 - Plans a GPT-2 124M training step in 1.93 GiB of memory. With the GPT-2 weights loaded, it matches the logits, loss and gradients that llm.c checks its own trainer against.
-- Give it a memory budget and it recomputes activations instead of storing them, picking the plan with the least extra work.
-- About 17,000 lines of Rust with no third-party crates. Working on now: a Metal GPU backend.
+- Give it a memory budget and it recomputes activations to fit, picking the plan with the least extra work, or tells you exactly why the step does not fit and what would make it fit.
+- About 18,000 lines of Rust with no third-party crates. It also trains on Apple GPUs with Metal. Working on now: GPT-2 124M on the GPU.
 
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
