@@ -8,15 +8,7 @@
 Open to contract and consulting work
 </p>
 
-<table align="center">
-<tr>
-<td align="center"><b>16</b><br><sub>PRs merged upstream</sub></td>
-<td align="center"><b>7</b><br><sub>LLVM miscompile and<br>crash fixes</sub></td>
-<td align="center"><b>10 years</b><br><sub>shipping<br>production AI</sub></td>
-<td align="center"><b>1</b><br><sub>US patent</sub></td>
-<td align="center"><b>4</b><br><sub>books</sub></td>
-</tr>
-</table>
+<p align="center"><sub>16 PRs merged upstream, 7 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
 
 ## What I'm building
 
