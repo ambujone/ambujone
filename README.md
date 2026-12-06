@@ -8,7 +8,7 @@
 Open to contract and consulting work
 </p>
 
-<p align="center"><sub>16 PRs merged upstream, 7 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
+<p align="center"><sub>17 PRs merged upstream, 7 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
 
 ## What I'm building
 
