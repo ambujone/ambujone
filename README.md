@@ -1,6 +1,6 @@
 <h1 align="center">Ambuj A.</h1>
 
-<p align="center"><b>Compiler engineer.</b> I find out why optimizers produce wrong code and fix it at the root,<br>in LLVM and the Julia compiler. I also build compilers and AI agent tools of my own.</p>
+<p align="center"><b>AI and Compiler engineer.</b> I find out why optimizers produce wrong code and fix it at the root,<br>in LLVM and the Julia compiler. I also build compilers and AI agent tools of my own.</p>
 
 <p align="center">
 <a href="https://ambujone.github.io/frugl/"><b>Train a GPT in your browser</b></a> &nbsp;·&nbsp;
