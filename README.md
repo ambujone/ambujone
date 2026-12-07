@@ -3,7 +3,7 @@
 <p align="center"><b>AI and Compiler engineer.</b> I find out why optimizers produce wrong code and fix it at the root,<br>in LLVM and the Julia compiler. I also build compilers and AI agent tools of my own.</p>
 
 <p align="center">
-<a href="https://ambujone.github.io/frugl/"><b>Train a GPT in your browser</b></a> &nbsp;·&nbsp;
+<a href="https://ambujone.github.io/frugl/"><b>Try frugl in your browser</b></a> &nbsp;·&nbsp;
 <a href="https://www.linkedin.com/in/ambujagrawal/">LinkedIn</a> &nbsp;·&nbsp;
 Open to contract and consulting work
 </p>
@@ -12,11 +12,11 @@ Open to contract and consulting work
 
 ## What I'm building
 
-### [frugl](https://github.com/ambujone/frugl): a compiler that trains GPT models on a laptop CPU
+### [frugl](https://github.com/ambujone/frugl): a language for training LLMs that plans memory at compile time
 
 <img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
 
-You write the model, the loss and the optimizer. frugl derives the backward pass, plans every buffer of the training step ahead of time and emits C. This is the whole attention layer of its GPT-2:
+You write the model, the loss and the optimizer. frugl derives the backward pass, plans every buffer of the training step against a memory budget and emits C, Metal or CUDA. This is the whole attention layer of its GPT-2:
 
 ```rust
 fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
@@ -28,10 +28,11 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 }
 ```
 
-- Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Validation loss fell from 10.85 to 2.13 and it writes short children's stories.
-- Plans a GPT-2 124M training step in 1.93 GiB of memory. With the GPT-2 weights loaded, it matches the logits, loss and gradients that llm.c checks its own trainer against.
-- Give it a memory budget and it recomputes activations to fit, picking the plan with the least extra work, or tells you exactly why the step does not fit and what would make it fit.
-- About 18,000 lines of Rust with no third-party crates. It also trains on Apple GPUs with Metal. Working on now: GPT-2 124M on the GPU.
+- Give it a memory budget and it picks what to recompute so the step fits. If nothing fits, that is a compile error that says what would make it fit. GPT-2 124M at batch 16x256 plans 8.87 GiB without a budget and 3.08 GiB at a 3.1 GiB budget, for 16% more compute. In a real run the whole process peaked at 3.13 GiB against 6.90 GiB for eager PyTorch.
+- `frugl new` writes a training program from a Hugging Face `config.json` for Llama, Qwen2 and Mistral models. `frugl plan` then says in seconds whether a full fine-tune fits, before any download.
+- SmolLM2-135M and Qwen2.5-0.5B train from their Hugging Face files and match transformers' logits. With GPT-2's weights it matches the logits, loss and gradients that llm.c checks its own trainer against.
+- Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Its validation loss fell from 10.85 to 2.13.
+- Rust with no third-party crates. [Plan GPT-2 live in your browser](https://ambujone.github.io/frugl/).
 
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
