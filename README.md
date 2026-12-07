@@ -8,7 +8,7 @@
 Open to contract and consulting work
 </p>
 
-<p align="center"><sub>17 PRs merged upstream, 7 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
+<p align="center"><sub>19 PRs merged upstream, 9 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
 
 ## What I'm building
 
@@ -30,7 +30,7 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 
 - Give it a memory budget and it picks what to recompute so the step fits. If nothing fits, that is a compile error that says what would make it fit. GPT-2 124M at batch 16x256 plans 8.87 GiB without a budget and 3.08 GiB at a 3.1 GiB budget, for 16% more compute. In a real run the whole process peaked at 3.13 GiB against 6.90 GiB for eager PyTorch.
 - `frugl new` writes a training program from a Hugging Face `config.json` for Llama, Qwen2 and Mistral models. `frugl plan` then says in seconds whether a full fine-tune fits, before any download.
-- SmolLM2-135M and Qwen2.5-0.5B train from their Hugging Face files and match transformers' logits. With GPT-2's weights it matches the logits, loss and gradients that llm.c checks its own trainer against.
+- SmolLM2-135M, Qwen2.5-0.5B and Llama 3.2 1B train from their Hugging Face files and match transformers' logits. A full fine-tune of Llama 3.2 1B fits in 8.25 GiB on a 16 GB MacBook Air. With GPT-2's weights it matches the logits, loss and gradients that llm.c checks its own trainer against.
 - Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Its validation loss fell from 10.85 to 2.13.
 - Rust with no third-party crates. [Plan GPT-2 live in your browser](https://ambujone.github.io/frugl/).
 
