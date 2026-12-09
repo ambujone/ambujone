@@ -1,22 +1,45 @@
 <h1 align="center">Ambuj A.</h1>
 
-<p align="center"><b>AI and Compiler engineer.</b> I find out why optimizers produce wrong code and fix it at the root,<br>in LLVM and the Julia compiler. I also build compilers and AI agent tools of my own.</p>
+<p align="center"><b>Compiler and AI engineer.</b> I fix wrong-code bugs in LLVM and the Julia compiler,<br>and I build <a href="https://github.com/ambujone/frugl">frugl</a>, a language for training and running LLMs that checks memory before anything runs.</p>
+
+<p align="center">Fixes merged by the maintainers of <b>LLVM</b>, <b>Julia</b>, <b>Nous Research</b>'s Hermes Agent, <b>Astral</b>'s ty and <b>REA</b></p>
 
 <p align="center">
 <a href="https://ambujone.github.io/frugl/"><b>Try frugl in your browser</b></a> &nbsp;·&nbsp;
 <a href="https://www.linkedin.com/in/ambujagrawal/">LinkedIn</a> &nbsp;·&nbsp;
-Open to contract and consulting work
+Open to contract work: compilers, ML systems and AI agents
 </p>
 
-<p align="center"><sub>24 PRs merged upstream, 10 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
+<p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa</sub></p>
+
+## Merged upstream
+
+Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes and fixing it at the root. In LLVM that meant four miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others and a vector index above 2^32 that read the wrong lane) and crashes when a value comes from an `invoke` or `callbr`.
+
+<!-- oss:start -->
+- **[LLVM](https://github.com/llvm/llvm-project)** [![stars](https://img.shields.io/github/stars/llvm/llvm-project?style=flat&color=gold&label=%E2%98%85)](https://github.com/llvm/llvm-project) [11 fixes](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): miscompiles and crashes in the optimizer
+- **[Julia](https://github.com/JuliaLang/julia)** [![stars](https://img.shields.io/github/stars/JuliaLang/julia?style=flat&color=gold&label=%E2%98%85)](https://github.com/JuliaLang/julia) [6 fixes](https://github.com/JuliaLang/julia/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): the compiler and codegen
+- **[REA](https://github.com/morluto/rea)** [![stars](https://img.shields.io/github/stars/morluto/rea?style=flat&color=gold&label=%E2%98%85)](https://github.com/morluto/rea) [2 fixes](https://github.com/morluto/rea/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): reverse engineering for agents
+- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** [![stars](https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat&color=gold&label=%E2%98%85)](https://github.com/NousResearch/hermes-agent) [1 fix](https://github.com/NousResearch/hermes-agent/pull/162974): Nous Research's agent
+- **[ty](https://github.com/astral-sh/ruff)** [![stars](https://img.shields.io/github/stars/astral-sh/ruff?style=flat&color=gold&label=%E2%98%85)](https://github.com/astral-sh/ruff) [1 fix](https://github.com/astral-sh/ruff/pull/31238): Astral's Python type checker
+- **[Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl)** [![stars](https://img.shields.io/github/stars/EnzymeAD/Enzyme.jl?style=flat&color=gold&label=%E2%98%85)](https://github.com/EnzymeAD/Enzyme.jl) [1 fix](https://github.com/EnzymeAD/Enzyme.jl/pull/4151): automatic differentiation
+- **[SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl)** [![stars](https://img.shields.io/github/stars/JuliaSymbolics/SymbolicUtils.jl?style=flat&color=gold&label=%E2%98%85)](https://github.com/JuliaSymbolics/SymbolicUtils.jl) [1 fix](https://github.com/JuliaSymbolics/SymbolicUtils.jl/pull/1215): symbolic computing
+- **[NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl)** [![stars](https://img.shields.io/github/stars/SciML/NonlinearSolve.jl?style=flat&color=gold&label=%E2%98%85)](https://github.com/SciML/NonlinearSolve.jl) [1 fix](https://github.com/SciML/NonlinearSolve.jl/pull/1420): SciML solvers
+- **[Wren.jl](https://github.com/JuliaBayes/Wren.jl)** [![stars](https://img.shields.io/github/stars/JuliaBayes/Wren.jl?style=flat&color=gold&label=%E2%98%85)](https://github.com/JuliaBayes/Wren.jl) [1 fix](https://github.com/JuliaBayes/Wren.jl/pull/427): probabilistic programming
+<!-- oss:end -->
 
 ## What I'm building
 
-### [frugl](https://github.com/ambujone/frugl): a language for training LLMs that plans memory at compile time
+### [frugl](https://github.com/ambujone/frugl): a language for training and running LLMs that checks memory before anything runs
 
 <img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
 
-You write the model, the loss and the optimizer. frugl derives the backward pass, plans every buffer of the training step against a memory budget and emits C, Metal or CUDA. This is the whole attention layer of its GPT-2:
+- **Trains GPT-2 124M in 3.13 GiB**, against 6.90 GiB for eager PyTorch. The compiler plans every buffer of the step against a memory budget, and a step that can't fit is a compile error that says what would make it fit.
+- **Runs a full fine-tune of Llama 3.2 1B on a fanless 16 GB MacBook Air**, from the Hugging Face files, with logits within 1.1e-4 of transformers'.
+- **Runs a GPT-2 124M training step in 81 ms on a Tesla T4**, against 86 ms for torch.compile with fused AdamW. The same program compiles to C, Metal or CUDA.
+- Loads and fine-tunes Llama, Qwen2.5, Qwen3, Gemma 3 and SmolLM2 from Hugging Face. You can chat with the result and run it with 8-bit or 4-bit weights on Metal. Rust with no third-party crates. [Plan a fine-tune in your browser](https://ambujone.github.io/frugl/).
+
+You write the model, the loss and the optimizer. frugl derives the backward pass. This is the whole attention layer of its GPT-2:
 
 ```rust
 fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
@@ -28,12 +51,6 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 }
 ```
 
-- Give it a memory budget and it picks what to recompute so the step fits. If nothing fits, that is a compile error that says what would make it fit. GPT-2 124M at batch 16x256 plans 8.87 GiB without a budget and 3.08 GiB at a 3.1 GiB budget, for 16% more compute. In a real run the whole process peaked at 3.13 GiB against 6.90 GiB for eager PyTorch.
-- `frugl new` writes a training program from a Hugging Face `config.json` for Llama, Qwen2 and Mistral models. `frugl plan` then says in seconds whether a full fine-tune fits, before any download.
-- SmolLM2-135M, Qwen2.5-0.5B and Llama 3.2 1B train from their Hugging Face files and match transformers' logits. A full fine-tune of Llama 3.2 1B fits in 8.25 GiB on a 16 GB MacBook Air. With GPT-2's weights it matches the logits, loss and gradients that llm.c checks its own trainer against.
-- Trained a 7.6M-param GPT on TinyStories in 85 minutes on a MacBook CPU. Its validation loss fell from 10.85 to 2.13.
-- Rust with no third-party crates. [Plan GPT-2 live in your browser](https://ambujone.github.io/frugl/).
-
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
 It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One run on a real InstCombine crash, sped up:
@@ -41,65 +58,6 @@ It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproduce
 <img src="assets/irsmith-demo.svg" width="860" alt="irsmith driven over MCP on llvm/llvm-project#248279, played 4x faster: run finds the InstCombine assertion, reduce shrinks the input from 154 to 53 lines in 40.0 s, diff_passes shows the last pass that finished and find_duplicates ranks #173177 at 0.91 and #248279 at 0.87">
 
 `uvx irsmith` · listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=irsmith)
-
-## Merged upstream
-
-Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test. In LLVM that meant four miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others, and a vector index above 2^32 that read the wrong lane) and six crashes, some of them when a value comes from an `invoke` or `callbr`.
-
-<!-- oss:start -->
-24 pull requests merged by maintainers in 9 projects <sub>(updated 2026-12-09)</sub>
-
-**[llvm/llvm-project](https://github.com/llvm/llvm-project)**
-
-- [[InstSimplify][InstCombine] Fix handling of large extractelement indices](https://github.com/llvm/llvm-project/pull/249154)
-- [[IndVars] Ignore unreachable users when widening a variant use](https://github.com/llvm/llvm-project/pull/249437)
-- [[FunctionAttrs] Don't build an access range for zero-size types](https://github.com/llvm/llvm-project/pull/249156)
-- [[InstCombine] Fix phi slicing for inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/248106)
-- [[FunctionAttrs] Check for overflow when shifting callee initializes ranges](https://github.com/llvm/llvm-project/pull/247677)
-- [[InstCombine] Don't widen lanes when moving logic op out of bitcasts](https://github.com/llvm/llvm-project/pull/248056)
-- [[SimplifyCFG] Count the maximum index when growing a full-range lookup table](https://github.com/llvm/llvm-project/pull/247941)
-- [[SimplifyLibCalls] Fix the insertion point of sincospi calls](https://github.com/llvm/llvm-project/pull/247928)
-- [[InstCombine] Fix scalarizePHI for phi inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/247678)
-- [[InstCombine] Cache Negator results per nsw flag](https://github.com/llvm/llvm-project/pull/247927)
-
-**[JuliaLang/julia](https://github.com/JuliaLang/julia)**
-
-- [Make `sizeof` throw for non-concrete `GenericMemory` types](https://github.com/JuliaLang/julia/pull/65423)
-- [PropagateJuliaAddrspaces: declare lifted memsets with the length type](https://github.com/JuliaLang/julia/pull/65384)
-- [codegen: do not use julia.atomicmodify when the modify op is not a constant](https://github.com/JuliaLang/julia/pull/65387)
-- [Make `sizeof(Type{T})` throw again](https://github.com/JuliaLang/julia/pull/65394)
-- [Fix segfault in `which(Tuple{})`](https://github.com/JuliaLang/julia/pull/65393)
-- [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383)
-
-**[morluto/rea](https://github.com/morluto/rea)**
-
-- [fix(setup): follow the registration Copilot, Codex, and Kiro load](https://github.com/morluto/rea/pull/15230)
-- [fix(setup): do not persist versioned launcher paths](https://github.com/morluto/rea/pull/15123)
-
-**[astral-sh/ruff](https://github.com/astral-sh/ruff)**
-
-- [[ty] Report IPython escape commands in type expressions instead of panicking](https://github.com/astral-sh/ruff/pull/31238)
-
-**[EnzymeAD/Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl)**
-
-- [Fix `UndefVarError: vaEltypes not defined` when Enzyme is loaded without a package image](https://github.com/EnzymeAD/Enzyme.jl/pull/4151)
-
-**[JuliaBayes/Wren.jl](https://github.com/JuliaBayes/Wren.jl)**
-
-- [Index scalar Categorical probabilities directly](https://github.com/JuliaBayes/Wren.jl/pull/427)
-
-**[JuliaSymbolics/SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl)**
-
-- [fix: constant fold the top-level call in `IRSubstituter`](https://github.com/JuliaSymbolics/SymbolicUtils.jl/pull/1215)
-
-**[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)**
-
-- [fix(file-tools): read_file on an open SQLite database keeps the process's locks](https://github.com/NousResearch/hermes-agent/pull/162974)
-
-**[SciML/NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl)**
-
-- [Fix the normal-form damped Jacobian cache for immutable JᵀJ](https://github.com/SciML/NonlinearSolve.jl/pull/1420)
-<!-- oss:end -->
 
 ## Before this
 
