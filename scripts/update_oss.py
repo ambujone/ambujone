@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate the open-source section of README.md from GitHub.
 
-Lists the profile owner's merged pull requests in repositories they do not own,
-grouped by project. A PR counts as merged only when
+Lists the projects where the profile owner has merged pull requests in repositories they do not own,
+with a star badge and the number of fixes. A PR counts as merged only when
 someone other than the profile owner merged it.
 Uses GITHUB_TOKEN when set (higher rate limit); works without it.
 """
 
-import datetime
 import json
 import os
 import re
@@ -20,6 +19,18 @@ README = os.path.join(os.path.dirname(__file__), "..", "README.md")
 START, END = "<!-- oss:start -->", "<!-- oss:end -->"
 # Organizations left out of the section for now.
 EXCLUDED_ORGS = ("JuliaComputing",)
+# Display name and a few words on what each project is. Unlisted repos use their full name.
+PROJECTS = {
+    "llvm/llvm-project": ("LLVM", "miscompiles and crashes in the optimizer"),
+    "JuliaLang/julia": ("Julia", "the compiler and codegen"),
+    "morluto/rea": ("REA", "reverse engineering for agents"),
+    "NousResearch/hermes-agent": ("Hermes Agent", "Nous Research's agent"),
+    "astral-sh/ruff": ("ty", "Astral's Python type checker"),
+    "EnzymeAD/Enzyme.jl": ("Enzyme.jl", "automatic differentiation"),
+    "JuliaSymbolics/SymbolicUtils.jl": ("SymbolicUtils.jl", "symbolic computing"),
+    "SciML/NonlinearSolve.jl": ("NonlinearSolve.jl", "SciML solvers"),
+    "JuliaBayes/Wren.jl": ("Wren.jl", "probabilistic programming"),
+}
 
 
 def search(query):
@@ -65,17 +76,22 @@ def render():
     projects = {}
     for pr in merged:
         projects.setdefault(repo_of(pr), []).append(pr)
-    order = sorted(projects, key=lambda r: (-len(projects[r]), r.lower()))
+    stars = {r: api(f"https://api.github.com/repos/{r}").get("stargazers_count", 0) for r in projects}
+    order = sorted(projects, key=lambda r: (-len(projects[r]), -stars[r], r.lower()))
 
-    today = datetime.date.today().isoformat()
-    lines = [
-        f"{len(merged)} pull requests merged by maintainers in {len(projects)} projects "
-        f"<sub>(updated {today})</sub>",
-    ]
+    lines = []
     for r in order:
-        lines += ["", f"**[{r}](https://github.com/{r})**", ""]
-        for pr in projects[r]:
-            lines.append(f"- [{pr['title']}]({pr['html_url']})")
+        name, what = PROJECTS.get(r, (r, ""))
+        n = len(projects[r])
+        badge = (
+            f"[![stars](https://img.shields.io/github/stars/{r}?style=flat&color=gold&label=%E2%98%85)]"
+            f"(https://github.com/{r})"
+        )
+        prs = f"[{n} fixes](https://github.com/{r}/pulls?q=is%3Apr+author%3A{USER}+is%3Amerged)"
+        if n == 1:
+            prs = f"[1 fix]({projects[r][0]['html_url']})"
+        line = f"- **[{name}](https://github.com/{r})** {badge} {prs}"
+        lines.append(line + (f": {what}" if what else ""))
     return "\n".join(lines)
 
 
