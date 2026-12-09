@@ -8,7 +8,7 @@
 Open to contract and consulting work
 </p>
 
-<p align="center"><sub>19 PRs merged upstream, 9 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
+<p align="center"><sub>24 PRs merged upstream, 10 of them LLVM miscompile and crash fixes · Previously Head of AI Initiatives at Third Bridge · US patent · 4 books</sub></p>
 
 ## What I'm building
 
@@ -44,13 +44,16 @@ It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproduce
 
 ## Merged upstream
 
-Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test. In LLVM that meant three miscompiles (a cached negation that could add poison, a switch lookup table one entry short, and a vector logic op widened so one poison lane spread to others) and four crashes, most of them when a value comes from an `invoke` or `callbr`.
+Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes, and fixing it at the root with a small regression test. In LLVM that meant four miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others, and a vector index above 2^32 that read the wrong lane) and six crashes, some of them when a value comes from an `invoke` or `callbr`.
 
 <!-- oss:start -->
-17 pull requests merged by maintainers in 8 projects <sub>(updated 2026-12-05)</sub>
+24 pull requests merged by maintainers in 9 projects <sub>(updated 2026-12-09)</sub>
 
 **[llvm/llvm-project](https://github.com/llvm/llvm-project)**
 
+- [[InstSimplify][InstCombine] Fix handling of large extractelement indices](https://github.com/llvm/llvm-project/pull/249154)
+- [[IndVars] Ignore unreachable users when widening a variant use](https://github.com/llvm/llvm-project/pull/249437)
+- [[FunctionAttrs] Don't build an access range for zero-size types](https://github.com/llvm/llvm-project/pull/249156)
 - [[InstCombine] Fix phi slicing for inputs defined by a terminator](https://github.com/llvm/llvm-project/pull/248106)
 - [[FunctionAttrs] Check for overflow when shifting callee initializes ranges](https://github.com/llvm/llvm-project/pull/247677)
 - [[InstCombine] Don't widen lanes when moving logic op out of bitcasts](https://github.com/llvm/llvm-project/pull/248056)
@@ -61,6 +64,9 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 
 **[JuliaLang/julia](https://github.com/JuliaLang/julia)**
 
+- [Make `sizeof` throw for non-concrete `GenericMemory` types](https://github.com/JuliaLang/julia/pull/65423)
+- [PropagateJuliaAddrspaces: declare lifted memsets with the length type](https://github.com/JuliaLang/julia/pull/65384)
+- [codegen: do not use julia.atomicmodify when the modify op is not a constant](https://github.com/JuliaLang/julia/pull/65387)
 - [Make `sizeof(Type{T})` throw again](https://github.com/JuliaLang/julia/pull/65394)
 - [Fix segfault in `which(Tuple{})`](https://github.com/JuliaLang/julia/pull/65393)
 - [codegen: fix ccall returning a field-less mutable struct](https://github.com/JuliaLang/julia/pull/65383)
@@ -77,6 +83,10 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 **[EnzymeAD/Enzyme.jl](https://github.com/EnzymeAD/Enzyme.jl)**
 
 - [Fix `UndefVarError: vaEltypes not defined` when Enzyme is loaded without a package image](https://github.com/EnzymeAD/Enzyme.jl/pull/4151)
+
+**[JuliaBayes/Wren.jl](https://github.com/JuliaBayes/Wren.jl)**
+
+- [Index scalar Categorical probabilities directly](https://github.com/JuliaBayes/Wren.jl/pull/427)
 
 **[JuliaSymbolics/SymbolicUtils.jl](https://github.com/JuliaSymbolics/SymbolicUtils.jl)**
 

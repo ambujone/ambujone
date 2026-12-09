@@ -21,7 +21,7 @@ jobs:
         run: |
           if git diff --quiet; then exit 0; fi
           # Skip commits that only change the "updated" date.
-          if [ "$(git diff -U0 | grep -E '^[-+][^-+]' | grep -vc 'updated [0-9-]*')" = "0" ]; then exit 0; fi
+          if [ "$(git diff -U0 | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' | grep -vc 'updated [0-9-]*')" = "0" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update open-source contributions"
