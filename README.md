@@ -1,6 +1,6 @@
 <h1 align="center">Ambuj A.</h1>
 
-<p align="center"><b>Compiler and AI engineer.</b> I fix wrong-code bugs in LLVM and the Julia compiler,<br>and I build <a href="https://github.com/ambujone/frugl">frugl</a>, a language for training and running LLMs that checks memory before anything runs.</p>
+<p align="center"><b>Compiler and AI engineer.</b> I fix wrong-code bugs in LLVM and the Julia compiler,<br>and I build <a href="https://github.com/ambujone/frugl">frugl</a>, a language that fine-tunes all 1.2 billion weights of Llama 3.2 1B on a MacBook Air.</p>
 
 <p align="center">Fixes merged by the maintainers of <b>LLVM</b>, <b>Julia</b>, <b>Nous Research</b>'s Hermes Agent, <b>Astral</b>'s ty and <b>REA</b></p>
 
@@ -14,10 +14,10 @@ Open to contract work: compilers, ML systems and AI agents
 
 ## Merged upstream
 
-Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes and fixing it at the root. In LLVM that meant four miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others and a vector index above 2^32 that read the wrong lane) and crashes when a value comes from an `invoke` or `callbr`.
+Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes and fixing it at the root. In LLVM that meant five miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others, a vector index above 2^32 that read the wrong lane and an interpolation pattern that folded to a wrong constant) and crashes when a value comes from an `invoke` or `callbr`.
 
 <!-- oss:start -->
-- **[LLVM](https://github.com/llvm/llvm-project)** [![stars](https://img.shields.io/github/stars/llvm/llvm-project?style=flat&color=gold&label=%E2%98%85)](https://github.com/llvm/llvm-project) [12 fixes](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): miscompiles and crashes in the optimizer
+- **[LLVM](https://github.com/llvm/llvm-project)** [![stars](https://img.shields.io/github/stars/llvm/llvm-project?style=flat&color=gold&label=%E2%98%85)](https://github.com/llvm/llvm-project) [13 fixes](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): miscompiles and crashes in the optimizer
 - **[Julia](https://github.com/JuliaLang/julia)** [![stars](https://img.shields.io/github/stars/JuliaLang/julia?style=flat&color=gold&label=%E2%98%85)](https://github.com/JuliaLang/julia) [6 fixes](https://github.com/JuliaLang/julia/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): the compiler and codegen
 - **[REA](https://github.com/morluto/rea)** [![stars](https://img.shields.io/github/stars/morluto/rea?style=flat&color=gold&label=%E2%98%85)](https://github.com/morluto/rea) [2 fixes](https://github.com/morluto/rea/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged): reverse engineering for agents
 - **[ruvnet/ruflo](https://github.com/ruvnet/ruflo)** [![stars](https://img.shields.io/github/stars/ruvnet/ruflo?style=flat&color=gold&label=%E2%98%85)](https://github.com/ruvnet/ruflo) [2 fixes](https://github.com/ruvnet/ruflo/pulls?q=is%3Apr+author%3Aambujone+is%3Amerged)
@@ -35,10 +35,11 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 
 <img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
 
-- **Trains GPT-2 124M in 3.13 GiB**, against 6.90 GiB for eager PyTorch. The compiler plans every buffer of the step against a memory budget, and a step that can't fit is a compile error that says what would make it fit.
-- **Runs a full fine-tune of Llama 3.2 1B on a fanless 16 GB MacBook Air**, from the Hugging Face files, with logits within 1.1e-4 of transformers'.
-- **Runs a GPT-2 124M training step in 81 ms on a Tesla T4**, against 86 ms for torch.compile with fused AdamW. The same program compiles to C, Metal or CUDA.
-- Loads and fine-tunes Llama, Qwen2.5, Qwen3, Gemma 3 and SmolLM2 from Hugging Face. You can chat with the result and run it with 8-bit or 4-bit weights on Metal. Rust with no third-party crates. [Plan a fine-tune in your browser](https://ambujone.github.io/frugl/).
+- **Fine-tunes all 1.2 billion weights of Llama 3.2 1B on a fanless 16 GB MacBook Air.** The training step fits in 8.25 GiB instead of 15.40 GiB, with bf16 activations and int8 optimizer state.
+- **Trains GPT-2 124M in 3.13 GiB**, against 6.90 GiB for eager PyTorch ([how it was measured](https://github.com/ambujone/frugl/blob/main/docs/memory-planning.md#measured-against-pytorch)).
+- **Tells you before training starts whether the step fits.** You set a memory budget and the compiler plans every buffer. If the step can't fit, it says by how much and what would help.
+- **Compiles the same program to C, Metal or CUDA.**
+- Loads and fine-tunes Llama, Qwen2.5, Qwen3, Gemma 3 and SmolLM2 from Hugging Face. You can chat with the result and run it with 8-bit or 4-bit weights on Metal. Rust with no third-party crates. **[Check your own model in the browser](https://ambujone.github.io/frugl/)**.
 
 You write the model, the loss and the optimizer. frugl derives the backward pass. This is the whole attention layer of its GPT-2:
 
