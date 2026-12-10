@@ -31,17 +31,26 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 
 ## What I'm building
 
-### [frugl](https://github.com/ambujone/frugl): a language for training and running LLMs that checks memory before anything runs
+### [frugl](https://github.com/ambujone/frugl): a language and compiler for training and running LLMs in the memory you have
 
-<img src="assets/frugl-tinystories.svg" width="860" alt="frugl training a 7.6M-parameter GPT on TinyStories: the loss falls from 10.85 to 2.10 over 12,000 steps and the model writes a short story. Real log, sped up.">
+Here a small chat model learns to talk like a pirate:
 
-- **Fine-tunes all 1.2 billion weights of Llama 3.2 1B on a fanless 16 GB MacBook Air.** The training step fits in 8.25 GiB instead of 15.40 GiB, with bf16 activations and int8 optimizer state.
-- **Trains GPT-2 124M in 3.13 GiB**, against 6.90 GiB for eager PyTorch ([how it was measured](https://github.com/ambujone/frugl/blob/main/docs/memory-planning.md#measured-against-pytorch)).
-- **Tells you before training starts whether the step fits.** You set a memory budget and the compiler plans every buffer. If the step can't fit, it says by how much and what would help.
-- **Compiles the same program to C, Metal or CUDA.**
-- Loads and fine-tunes Llama, Qwen2.5, Qwen3, Gemma 3 and SmolLM2 from Hugging Face. You can chat with the result and run it with 8-bit or 4-bit weights on Metal. Rust with no third-party crates. **[Check your own model in the browser](https://ambujone.github.io/frugl/)**.
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/frugl-demo-phone.svg">
+  <img src="assets/frugl-demo.svg" width="830" alt="A terminal: frugl new writes SmolLM2-135M-Instruct as a program and a small edit adds a trainable gain to each MLP neuron. frugl plan refuses the training step at 450 MiB, 34 MiB over, and names the allow line that makes it fit. With that line it plans 447 MiB instead of 1.13 GiB. After a short fine-tune on 207 pirate chats, the model answers 'Where should I go on holiday?' with 'Arr, I recommend the island of Tortuga, matey, where the gold doubloons are worth a king's ransom.'">
+</picture>
 
-You write the model, the loss and the optimizer. frugl derives the backward pass. This is the whole attention layer of its GPT-2:
+*Training and the two compile waits are sped up, and the question was picked from 10.*
+
+- **Fine-tunes all 1.2 billion weights of Llama 3.2 1B on a fanless 16 GB MacBook Air.** frugl plans the training step in 8.25 GiB instead of 15.40 GiB, with bf16 activations and int8 optimizer state.
+- **Trains GPT-2 124M in 3.13 GiB.** Eager PyTorch takes 6.90 GiB ([how it was measured](https://github.com/ambujone/frugl/blob/main/docs/memory-planning.md#measured-against-pytorch)).
+- **Tells you before training starts whether a step fits your memory budget** and what to change if it doesn't.
+- **New in [v0.5.0](https://github.com/ambujone/frugl/releases/tag/v0.5.0): runs models too.** `frugl chat` talks to SmolLM2 and Qwen3 from their Hugging Face files, and `frugl serve` serves them to OpenAI clients.
+- **Compiles to C, Metal or CUDA.** Written in Rust with no third-party crates.
+
+**[Check your own model in the browser](https://ambujone.github.io/frugl/)** or [try frugl on your computer in 5 minutes](https://github.com/ambujone/frugl#try-it-in-5-minutes).
+
+You write the model, the loss and the optimizer. frugl derives the backward pass. This is the attention function of its GPT-2:
 
 ```rust
 fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
