@@ -45,7 +45,8 @@ Here a small chat model learns to talk like a pirate:
 - **Fine-tunes all 1.2 billion weights of Llama 3.2 1B on a fanless 16 GB MacBook Air.** frugl plans the training step in 8.25 GiB instead of 15.40 GiB, with bf16 activations and int8 optimizer state.
 - **Trains GPT-2 124M in 3.13 GiB.** Eager PyTorch takes 6.90 GiB ([how it was measured](https://github.com/ambujone/frugl/blob/main/docs/memory-planning.md#measured-against-pytorch)).
 - **Tells you before training starts whether a step fits your memory budget** and what to change if it doesn't.
-- **New in [v0.5.0](https://github.com/ambujone/frugl/releases/tag/v0.5.0): runs models too.** `frugl chat` talks to SmolLM2 and Qwen3 from their Hugging Face files, and `frugl serve` serves them to OpenAI clients.
+- **Fine-tunes Qwen3-8B on a free Kaggle T4.** With 4-bit frozen weights (QLoRA) the step plans 12.90 GiB and peaks at 13,363 MiB on the 16 GB GPU.
+- **Runs models too, and fast.** New in [v0.5.4](https://github.com/ambujone/frugl/releases/tag/v0.5.4): Qwen3-8B with 4-bit weights generates 28.5 tokens per second on a free T4, up from 2.9. `frugl chat` talks to SmolLM2, Qwen3 and Gemma 3 from their Hugging Face files, and `frugl serve` serves them to OpenAI clients.
 - **Compiles to C, Metal or CUDA.** Written in Rust with no third-party crates.
 
 **[Check your own model in the browser](https://ambujone.github.io/frugl/)** or [try frugl on your computer in 5 minutes](https://github.com/ambujone/frugl#try-it-in-5-minutes).
