@@ -30,6 +30,7 @@ PROJECTS = {
     "JuliaSymbolics/SymbolicUtils.jl": ("SymbolicUtils.jl", "symbolic computing"),
     "SciML/NonlinearSolve.jl": ("NonlinearSolve.jl", "SciML solvers"),
     "JuliaBayes/Wren.jl": ("Wren.jl", "probabilistic programming"),
+    "SciML/DataInterpolations.jl": ("DataInterpolations.jl", "SciML interpolation"),
 }
 
 
