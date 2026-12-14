@@ -6,8 +6,9 @@
 
 <p align="center">
 <a href="https://ambujone.github.io/frugl/"><b>Try frugl in your browser</b></a> &nbsp;·&nbsp;
-<a href="https://www.linkedin.com/in/ambujagrawal/">LinkedIn</a> &nbsp;·&nbsp;
-Open to contract work: compilers, ML systems and AI agents
+<a href="https://www.linkedin.com/in/ambujaa/">LinkedIn</a> &nbsp;·&nbsp;
+Open to contract work: compilers, ML systems and AI agents &nbsp;·&nbsp;
+<a href="https://github.com/ambujone/frugl#for-teams">Free frugl pilots for teams</a>
 </p>
 
 <p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa</sub></p>
@@ -48,6 +49,7 @@ Here a small chat model learns to talk like a pirate:
 - **Tells you before training starts whether a step fits your memory budget** and what to change if it doesn't.
 - **Fine-tunes Qwen3-8B on a free Kaggle T4.** With 4-bit frozen weights (QLoRA) the step plans 12.90 GiB and peaks at 13,363 MiB on the 16 GB GPU.
 - **Runs models too, and fast.** New in [v0.5.4](https://github.com/ambujone/frugl/releases/tag/v0.5.4): Qwen3-8B with 4-bit weights generates 28.5 tokens per second on a free T4, up from 2.9. `frugl chat` talks to SmolLM2, Qwen3 and Gemma 3 from their Hugging Face files, and `frugl serve` serves them to OpenAI clients.
+- **Trains a small model on a team's private data, on their own hardware, scored by their own tests or tools.** Early pilots for teams are free ([details](https://github.com/ambujone/frugl#for-teams)).
 - **Compiles to C, Metal or CUDA.** Written in Rust with no third-party crates.
 
 **[Check your own model in the browser](https://ambujone.github.io/frugl/)** or [try frugl on your computer in 5 minutes](https://github.com/ambujone/frugl#try-it-in-5-minutes).
