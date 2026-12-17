@@ -19,6 +19,8 @@ README = os.path.join(os.path.dirname(__file__), "..", "README.md")
 START, END = "<!-- oss:start -->", "<!-- oss:end -->"
 # Organizations left out of the section for now.
 EXCLUDED_ORGS = ("JuliaComputing",)
+# Repos left out because the merged pull request is not a fix.
+EXCLUDED_REPOS = ("jaywcjlove/awesome-mac",)
 # Display name and a few words on what each project is. Unlisted repos use their full name.
 PROJECTS = {
     "llvm/llvm-project": ("LLVM", "miscompiles and crashes in the optimizer"),
@@ -26,6 +28,8 @@ PROJECTS = {
     "morluto/rea": ("REA", "reverse engineering for agents"),
     "NousResearch/hermes-agent": ("Hermes Agent", "Nous Research's agent"),
     "astral-sh/ruff": ("ty", "Astral's Python type checker"),
+    "iree-org/iree": ("IREE", "compiler for machine learning models"),
+    "ruvnet/ruflo": ("ruflo", "memory for AI agents"),
     "EnzymeAD/Enzyme.jl": ("Enzyme.jl", "automatic differentiation"),
     "JuliaSymbolics/SymbolicUtils.jl": ("SymbolicUtils.jl", "symbolic computing"),
     "SciML/NonlinearSolve.jl": ("NonlinearSolve.jl", "SciML solvers"),
@@ -73,6 +77,7 @@ def repo_of(pr):
 def render():
     base = f"author:{USER} is:pr is:public -user:{USER}"
     base += "".join(f" -org:{org}" for org in EXCLUDED_ORGS)
+    base += "".join(f" -repo:{repo}" for repo in EXCLUDED_REPOS)
     merged = [pr for pr in search(base + " is:merged") if merged_by_other(pr)]
     projects = {}
     for pr in merged:
