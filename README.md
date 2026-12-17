@@ -13,7 +13,7 @@
 <table>
 <tr>
 <td width="50%" valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
-<td width="50%" valign="top"><h2>86% of the work</h2>My tiny AI answered 859 of 1,000 new bank messages in place of one 60 times its size. 3.1% of its answers differed. When a new topic came up it handed the work back.<br><br><a href="https://github.com/ambujone/promptjit"><b>See promptjit</b></a></td>
+<td width="50%" valign="top"><h2>86% of the work</h2>My tiny AI answered 859 of 1,000 new bank messages in place of one 60 times its size. 3.1% of its answers differed. When a new topic came up it handed the work back.<br><br><a href="https://ambujone.github.io/promptjit/"><b>Play the demo</b></a></td>
 </tr>
 <tr>
 <td valign="top"><h2>42 to 282 right</h2>That is what <b>250 old support chats</b> did for a tiny AI on 400 new ones. The best prompt that I tried got 190.<br><br><a href="https://ambujone.github.io/frugl/business.html"><b>Try to beat it</b></a></td>
@@ -74,7 +74,7 @@ Apps send the same kind of question to a big AI thousands of times. promptjit le
 
 In a test that ran once with its marks written down first, the small model took 859 of 1,000 new messages. When half of the messages were about a new topic all calls were back at the big AI within 100 calls.
 
-**[Watch the test again on your computer](https://github.com/ambujone/promptjit#see-it-in-a-minute)** with one command. It needs no GPU and no API key.
+**[Play the demo in your browser](https://ambujone.github.io/promptjit/).** It replays a recorded test with nothing to install.
 
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
