@@ -42,7 +42,7 @@ Show a small open model some example chats and it learns to answer your way. No 
 | "Where to go on holiday can vary greatly depending on your preferences, budget, and interests. ..." | **"Arr, choose a port on the open sea, or a small island on the mainland."** |
 
 - **Free to try with nothing to install.** [Teach a model with support chats on Google Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) in 24 minutes. In my run it went from 42 to 274 of 400 right.
-- **Bigger models on a free GPU.** It taught Qwen3-8B on a free 16 GB GPU.
+- **Big models too.** It trained LoRA on Qwen3.8-27B and on Qwen3-30B-A3B (a mixture-of-experts model) with 4-bit weights on one NVIDIA A10. Both times the peak memory came within 2% of the plan that frugl made before the run.
 - **It checks before it starts.** frugl works out the memory first and tells you what to change if the training does not fit.
 - **Runs the model too.** `frugl chat` talks to it and `frugl serve` gives your apps an OpenAI-compatible API.
 - **My own compiler from end to end.** It writes C, Metal or CUDA. It is written in Rust with no outside packages.
