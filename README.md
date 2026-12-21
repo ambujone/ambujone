@@ -13,7 +13,7 @@
 <table>
 <tr>
 <td width="50%" valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
-<td width="50%" valign="top"><h2>86% of the work</h2>My tiny AI answered 859 of 1,000 new bank messages in place of one 60 times its size. 3.1% of its answers differed. When a new topic came up it handed the work back.<br><br><a href="https://ambujone.github.io/promptjit/"><b>Play the demo</b></a></td>
+<td width="50%" valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
 </tr>
 <tr>
 <td valign="top"><h2>42 to 282 right</h2>That is what <b>250 old support chats</b> did for a tiny AI on 400 new ones. The best prompt that I tried got 190.<br><br><a href="https://ambujone.github.io/frugl/business.html"><b>Try to beat it</b></a></td>
