@@ -76,6 +76,10 @@ In a test that ran once with its marks written down first, the small model took 
 
 **[Play the demo in your browser](https://ambujone.github.io/promptjit/).** It replays a recorded test with nothing to install.
 
+### AI security: keep a stranger's text from giving your AI orders
+
+An email or a receipt can hold a line that looks like a message from the system. Some AI servers then read it as one. [This fix](https://github.com/ambujone/frugl/pull/293) makes frugl keep it as plain text.
+
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
 It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One sped-up run on a real InstCombine crash:
