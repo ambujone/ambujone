@@ -78,7 +78,7 @@ In a test that ran once with its marks written down first, the small model took 
 
 ### AI security: keep a stranger's text from giving your AI orders
 
-An email or a receipt can hold a line that looks like a message from the system. Some AI servers then read it as one. [This fix](https://github.com/ambujone/frugl/pull/293) makes frugl keep it as plain text.
+An email or a receipt can hold a line that looks like a message from the system. Some AI servers then read it as one. [This fix](https://github.com/ambujone/frugl/pull/293) makes frugl keep it as plain text. It ships in version 0.5.12.
 
 ### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
 
