@@ -1,8 +1,8 @@
 <h1 align="center">Ambuj A.</h1>
 
-<h3 align="center">I make big AI work on small computers and I publish the proof.</h3>
+<h3 align="center">I build compilers for AI.</h3>
 
-<p align="center">I built <a href="https://github.com/ambujone/frugl"><b>frugl</b></a>, an open-source language and compiler that trains AI models on your own computer.<br>Its add-on <a href="https://github.com/ambujone/promptjit"><b>promptjit</b></a> moves work from a big AI to your own small one.</p>
+<p align="center"><a href="https://github.com/ambujone/frugl"><b>frugl</b></a> is my open-source language and compiler for building LLMs. You write the model, the loss and the optimizer.<br>It works out the backward pass and writes C, Metal, CUDA or WebAssembly. Its add-on <a href="https://github.com/ambujone/promptjit"><b>promptjit</b></a> moves work from a big AI to your own small one.</p>
 
 <p align="center">
 <a href="https://ambujone.github.io/frugl/teach.html"><b>Teach a tiny AI in your browser</b></a> &nbsp;·&nbsp;
@@ -12,20 +12,20 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
-<td width="50%" valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
+<td width="50%" valign="top"><h2>23 compiler fixes</h2>Merged by the maintainers of <b>LLVM</b> (15) and <b>Julia</b> (8), including <b>5 LLVM miscompiles</b>. Others are in <b>Nous Research</b>'s Hermes Agent, <b>Astral</b>'s ty and <b>IREE</b>.<br><br><a href="#merged-upstream"><b>See the fixes</b></a></td>
+<td width="50%" valign="top"><h2>58 lines, exact</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>42 to 282 right</h2>That is what <b>250 old support chats</b> did for a tiny AI on 400 new ones. The best prompt that I tried got 190.<br><br><a href="https://ambujone.github.io/frugl/business.html"><b>Try to beat it</b></a></td>
+<td valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
+<td valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
+</tr>
+<tr>
 <td valign="top"><h2>15.4 to 8.3 GiB</h2>The memory to train all <b>1.2 billion weights</b> of Llama 3.2 1B, before and after frugl planned it. Then it ran on a MacBook Air with no fan.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
-</tr>
-<tr>
 <td valign="top"><h2>0 servers</h2>Watch an AI learn to invent names <b>inside one browser tab</b>. Your own computer does the work. There is no login and nothing to install.<br><br><a href="https://ambujone.github.io/frugl/teach.html"><b>Teach it yourself</b></a></td>
-<td valign="top"><h2>20+ compiler fixes</h2>Merged by the maintainers of <b>LLVM</b> and <b>Julia</b>. Others are in <b>Nous Research</b>'s Hermes Agent, <b>Astral</b>'s ty and <b>IREE</b>.<br><br><a href="#merged-upstream"><b>See the fixes</b></a></td>
 </tr>
 </table>
 
-<p align="center"><sub>The first three results are one run each on public data. The links show how they were measured.</sub></p>
+<p align="center"><sub>The AI results are one run each on public data. The links show how they were measured.</sub></p>
 
 <p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa<br>Open to contract work: compilers, ML systems and AI agents</sub></p>
 
