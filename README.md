@@ -2,7 +2,7 @@
 
 <h3 align="center">I make big AI work on small computers and I publish the proof.</h3>
 
-<p align="center"><b>Compilers:</b> I build <a href="https://github.com/ambujone/frugl"><b>frugl</b></a>, which trains LLMs on your own computer, and fix <b>LLVM</b> and <b>Julia</b>.<br><b>AI:</b> LLM training, AI agents, LLM code generation and RAG search over 65,000+ company records.<br><b>AI safety:</b> tools that show which note misled an AI and stop a stranger's text from posing as its system.</p>
+<p align="center">Compiler and AI engineer. I build <a href="https://github.com/ambujone/frugl"><b>frugl</b></a>, a compiler that trains LLMs on a laptop.<br>My fixes are in <b>LLVM</b>, <b>Julia</b>, <b>Hermes Agent</b> and <b>REA</b>. I also build tools that show why an AI said something false.</p>
 
 <p align="center">
 <a href="https://ambujone.github.io/frugl/teach.html"><b>Build a tiny AI in your browser</b></a> &nbsp;·&nbsp;
@@ -12,7 +12,7 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><h2>Merged in LLVM and Julia</h2>Compilers sometimes turn a correct program into a wrong one. I find out why and fix it. The maintainers reviewed and merged the fixes.<br><br><a href="#merged-upstream"><b>See the best ones</b></a></td>
+<td width="50%" valign="top"><h2>Merged in LLVM and Julia</h2>Compilers sometimes turn a correct program into a wrong one. I find out why and fix it. The maintainers merged the fixes, and more in the agents Hermes Agent and REA.<br><br><a href="#merged-upstream"><b>See the best ones</b></a></td>
 <td width="50%" valign="top"><h2>58 lines match PyTorch</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
 </tr>
 <tr>
@@ -109,6 +109,14 @@ The worst compiler bug gives no error: your code is right and the program is wro
 | A cached negation marked as never overflowing was reused where it could overflow | LLVM, InstCombine | [#247927](https://github.com/llvm/llvm-project/pull/247927) |
 | Poison in one vector lane spread to its neighbours | LLVM, InstCombine | [#248056](https://github.com/llvm/llvm-project/pull/248056) |
 | An atomic update crashed the compiler when its function was a closure that holds a value | Julia, codegen | [#65387](https://github.com/JuliaLang/julia/pull/65387) |
+
+In AI agents:
+
+| What went wrong | Where | Fix |
+|---|---|---|
+| Reading an open SQLite database dropped the locks of the agent's own process | Hermes Agent, file tools | [#162974](https://github.com/NousResearch/hermes-agent/pull/162974) |
+| The same app handlers were not matched across versions of an app | REA, JavaScript analysis | [#18798](https://github.com/morluto/rea/pull/18798) |
+| Setup missed the way Copilot, Codex and Kiro load their tools | REA, setup | [#15230](https://github.com/morluto/rea/pull/15230) |
 
 ## Before this
 
