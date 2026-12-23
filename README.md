@@ -2,18 +2,18 @@
 
 <h3 align="center">I make big AI work on small computers and I publish the proof.</h3>
 
-<p align="center"><a href="https://github.com/ambujone/frugl"><b>frugl</b></a> is my open-source language and compiler for building LLMs. You write the model, the loss and the optimizer.<br>It works out the backward pass and writes C, Metal, CUDA or WebAssembly. Its add-on <a href="https://github.com/ambujone/promptjit"><b>promptjit</b></a> moves work from a big AI to your own small one.</p>
+<p align="center"><b>Compilers:</b> I build <a href="https://github.com/ambujone/frugl"><b>frugl</b></a>, which trains LLMs on your own computer, and fix <b>LLVM</b> and <b>Julia</b>.<br><b>AI:</b> LLM training, AI agents, LLM code generation and RAG search over 65,000+ company records.<br><b>AI safety:</b> tools that show which note misled an AI and stop a stranger's text from posing as its system.</p>
 
 <p align="center">
-<a href="https://ambujone.github.io/frugl/teach.html"><b>Teach a tiny AI in your browser</b></a> &nbsp;·&nbsp;
+<a href="https://ambujone.github.io/frugl/teach.html"><b>Build a tiny AI in your browser</b></a> &nbsp;·&nbsp;
 <a href="https://x.com/ambujone">X</a> &nbsp;·&nbsp;
 <a href="https://www.linkedin.com/in/ambujaa/">LinkedIn</a>
 </p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><h2>23 compiler fixes</h2>Merged by the maintainers of <b>LLVM</b> (15) and <b>Julia</b> (8), including <b>5 LLVM miscompiles</b>. Others are in <b>Nous Research</b>'s Hermes Agent, <b>Astral</b>'s ty and <b>IREE</b>.<br><br><a href="#merged-upstream"><b>See the fixes</b></a></td>
-<td width="50%" valign="top"><h2>58 lines, exact</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
+<td width="50%" valign="top"><h2>Merged in LLVM and Julia</h2>Compilers sometimes turn a correct program into a wrong one. I find out why and fix it. The maintainers reviewed and merged the fixes.<br><br><a href="#merged-upstream"><b>See the best ones</b></a></td>
+<td width="50%" valign="top"><h2>58 lines match PyTorch</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
 </tr>
 <tr>
 <td valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
@@ -21,11 +21,11 @@
 </tr>
 <tr>
 <td valign="top"><h2>15.4 to 8.3 GiB</h2>The memory to train all <b>1.2 billion weights</b> of Llama 3.2 1B, before and after frugl planned it. Then it ran on a MacBook Air with no fan.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
-<td valign="top"><h2>0 servers</h2>Watch an AI learn to invent names <b>inside one browser tab</b>. Your own computer does the work. There is no login and nothing to install.<br><br><a href="https://ambujone.github.io/frugl/teach.html"><b>Teach it yourself</b></a></td>
+<td valign="top"><h2>One bad note, one wrong answer</h2>An old note can make your AI say something false. See <b>which note did it</b>, pull it out and ask again.<br><br><a href="https://ambujone.github.io/onebadmemory/"><b>Find the bad note</b></a></td>
 </tr>
 </table>
 
-<p align="center"><sub>The AI results are one run each on public data. The links show how they were measured.</sub></p>
+<p align="center"><sub>The AI results are one run each on public data. The bill is at list price. The links show how they were measured.</sub></p>
 
 <p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa<br>Open to contract work: compilers, ML systems and AI agents</sub></p>
 
@@ -41,20 +41,21 @@ Show a small open model some example chats and it learns to answer your way. No 
 |---|---|
 | "Where to go on holiday can vary greatly depending on your preferences, budget, and interests. ..." | **"Arr, choose a port on the open sea, or a small island on the mainland."** |
 
-- **Free to try with nothing to install.** [Teach a model with support chats on Google Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) in 24 minutes. In my run it went from 42 to 274 of 400 right.
-- **Big models too.** It trained LoRA on Qwen3.8-27B and on Qwen3-30B-A3B (a mixture-of-experts model) with 4-bit weights on one NVIDIA A10. Both times the peak memory came within 2% of the plan that frugl made before the run.
-- **It checks before it starts.** frugl works out the memory first and tells you what to change if the training does not fit.
-- **Runs the model too.** `frugl chat` talks to it and `frugl serve` gives your apps an OpenAI-compatible API.
-- **My own compiler from end to end.** It writes C, Metal or CUDA. It is written in Rust with no outside packages.
-
 ```
 brew install ambujone/tap/frugl
+frugl app
 ```
+
+- **Try it free with nothing to install.** [Teach a model the rules of a support desk on Google Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) in 24 minutes. In my run it went from 42 to 274 of 400 support chats right.
+- **It checks before it starts.** frugl works out the memory first and tells you what to change if the training does not fit.
+- **Big models too.** It trained LoRA on Qwen3.8-27B and Qwen3-30B-A3B with 4-bit weights on one NVIDIA A10. Peak memory came within 2% of its plan both times.
+- **Use it in your apps.** `frugl chat` talks to your model and `frugl serve` puts it behind an OpenAI-compatible API.
+- **My own compiler from end to end.** You write the model, the loss and the optimizer. frugl works out the backward pass and writes C, Metal or CUDA. It is written in Rust with no outside packages.
 
 <details>
 <summary>What the language looks like</summary>
 
-You write the model, the loss and the optimizer. frugl derives the backward pass. This is the attention function of its GPT-2:
+This is the attention function of its GPT-2:
 
 ```rust
 fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
@@ -68,34 +69,51 @@ fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
 
 </details>
 
-### [promptjit](https://github.com/ambujone/promptjit): the add-on for frugl that takes over from a big AI
+### [promptjit](https://github.com/ambujone/promptjit): stop paying a big AI for easy work
 
-Apps send the same kind of question to a big AI thousands of times. promptjit learns from those answers, trains your own small model with frugl and moves the work to it. You set how many mistakes are okay. When something new comes up the work goes back to the big AI by itself.
+Apps send the same kind of question to a big AI thousands of times. promptjit learns from those answers, trains your own small model with frugl and moves the easy work to it. You set how many mistakes are okay.
 
-In a test that ran once with its marks written down first, the small model took 859 of 1,000 new messages. When half of the messages were about a new topic all calls were back at the big AI within 100 calls.
+**The small model took 859 of 1,000 new messages** in one test. When half of the messages moved to a new topic, all calls were back at the big AI within 100 calls.
 
-**[Play the demo in your browser](https://ambujone.github.io/promptjit/).** It replays a recorded test with nothing to install.
+```
+brew install ambujone/tap/promptjit
+promptjit check --sample
+```
 
-### AI security: keep a stranger's text from giving your AI orders
+**[Play the demo in your browser](https://ambujone.github.io/promptjit/).** It replays a recorded test.
 
-An email or a receipt can hold a line that looks like a message from the system. Some AI servers then read it as one. [This fix](https://github.com/ambujone/frugl/pull/293) makes frugl keep it as plain text. It ships in version 0.5.12.
+### [irsmith](https://github.com/ambujone/irsmith): let your coding agent debug compiler crashes
 
-### [irsmith](https://github.com/ambujone/irsmith): an MCP server that lets coding agents debug compiler crashes
-
-It runs your own LLVM, MLIR or CIRCT build, shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. One sped-up run on a real InstCombine crash:
+An MCP server for your own LLVM, MLIR or CIRCT build. It shrinks a crash to a small reproducer, shows which pass broke the IR, checks transforms with Alive2, bisects to the commit and finds duplicate issues. This is a real InstCombine crash, played 4x faster:
 
 <img src="assets/irsmith-demo.svg" width="860" alt="irsmith driven over MCP on llvm/llvm-project#248279, played 4x faster: run finds the InstCombine assertion, reduce shrinks the input from 154 to 53 lines in 40.0 s, diff_passes shows the last pass that finished and find_duplicates ranks #173177 at 0.91 and #248279 at 0.87">
 
 `uvx irsmith` · listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=irsmith)
 
+## AI safety
+
+- **Why did my AI say that?** [onebadmemory](https://github.com/ambujone/onebadmemory) asks the question again without each note and shows which one the answer came from. You pull it out and ask again. It runs on your own computer. [Try it on recorded answers](https://ambujone.github.io/onebadmemory/).
+- **A stranger's text should not pose as your system.** An email or a receipt can hold hidden marks that make the next line look like a system message. [My fix in frugl](https://github.com/ambujone/frugl/pull/293) reads those marks as plain text.
+- **The book:** [*LLM Development and AI Ethics*](https://www.amazon.com/dp/B0F3CCLTBB) (2025).
+
 ## Merged upstream
 
-Most of my upstream work is compiler correctness: finding why an optimization produces wrong code or crashes and fixing it at the root. In LLVM that meant five miscompiles (a cached negation that could add poison, a switch lookup table one entry short, a vector logic op widened so one poison lane spread to others, a vector index above 2^32 that read the wrong lane and an interpolation pattern that folded to a wrong constant) and crashes when a value comes from an `invoke` or `callbr`.
+The worst compiler bug gives no error: your code is right and the program is wrong. I fixed these six and the crash in the last row:
+
+| What went wrong | Where | Fix |
+|---|---|---|
+| `===` could say that two different objects are the same, because the garbage collector had already freed one | Julia, GC lowering | [#65680](https://github.com/JuliaLang/julia/pull/65680) |
+| An addition was replaced by the wrong constant | LLVM, ValueTracking | [#250891](https://github.com/llvm/llvm-project/pull/250891) |
+| A flattened loop could run the wrong number of times | LLVM, LoopFlatten | [#248135](https://github.com/llvm/llvm-project/pull/248135) |
+| A `switch` became a lookup table that was one entry short | LLVM, SimplifyCFG | [#247941](https://github.com/llvm/llvm-project/pull/247941) |
+| A cached negation marked as never overflowing was reused where it could overflow | LLVM, InstCombine | [#247927](https://github.com/llvm/llvm-project/pull/247927) |
+| Poison in one vector lane spread to its neighbours | LLVM, InstCombine | [#248056](https://github.com/llvm/llvm-project/pull/248056) |
+| An atomic update crashed the compiler when its function was a closure that holds a value | Julia, codegen | [#65387](https://github.com/JuliaLang/julia/pull/65387) |
 
 ## Before this
 
 - **Independent AI engineer and open-source contributor** (Nov 2026 – present): the work above plus contract and consulting work.
-- **Founder, GenMB** (2026): an AI app builder with a multi-stage LLM code-generation pipeline and self-healing error recovery. It reached 95% first-generation success.
+- **Founder, GenMB** (2026): an AI app builder with a multi-stage LLM code-generation pipeline that repairs its own errors. It reached 95% first-generation success.
 - **Head of AI Initiatives, Third Bridge** (2021–2026): RAG search over 65,000+ company records that cut research time by an estimated 55%. Agent observability that cut incident investigation time by 70%. Co-inventor of a patented value-chain graph.
 - **Founder and CEO, ZappyAI** (2017–2021): process-mining ML taken from prototype to 8 enterprise clients.
 - **Front Office Developer, Citi** (2016–2017): a real-time pricing and risk engine for multi-asset derivatives.
@@ -103,11 +121,11 @@ Most of my upstream work is compiler correctness: finding why an optimization pr
 
 ## Patent, books and awards
 
-- U.S. patent [US12242521B2](https://patents.google.com/patent/US12242521B2/en), *Dynamic interactive graphing for attributes* (co-inventor)
-- Books: [*Building Software with Vibe Coding*](https://www.amazon.com/dp/9378544320) (2026), [*LLM Development and AI Ethics*](https://www.amazon.com/dp/B0F3CCLTBB) (2025), [*No-Code Artificial Intelligence*](https://www.amazon.com/dp/9355513496) (2023) and [*Enterprise Automation with Python*](https://www.amazon.com/dp/935551137X) (2022). See my [author page](https://www.amazon.com/stores/author/B0B96QNH9S).
-- Winner, Localhost On-Device Agent Competition (2026) with [offline-app-doctor](https://github.com/ambujone/offline-app-doctor), an agent that repairs broken web apps fully offline
-- Winner, OpenClaw Buildathon (2026)
-- UK Exceptional Talent Visa in Digital Technology for machine learning and compiler design
-- Most Disruptive Award from the UK Ministry of Justice for algorithms that help courts deliver justice faster
-- University of Bristol, BEng Computer Science and Electronics: First Class Honours and ranked first in the course
-- Speaker, Money20/20 Europe (2019)
+- **Winner, Localhost On-Device Agent Competition** (2026) with [offline-app-doctor](https://github.com/ambujone/offline-app-doctor), an agent that repairs broken web apps fully offline
+- **Winner, OpenClaw Buildathon** (2026)
+- **U.S. patent** [US12242521B2](https://patents.google.com/patent/US12242521B2/en), *Dynamic interactive graphing for attributes* (co-inventor)
+- **Books:** [*Building Software with Vibe Coding*](https://www.amazon.com/dp/9378544320) (2026), [*LLM Development and AI Ethics*](https://www.amazon.com/dp/B0F3CCLTBB) (2025), [*No-Code Artificial Intelligence*](https://www.amazon.com/dp/9355513496) (2023) and [*Enterprise Automation with Python*](https://www.amazon.com/dp/935551137X) (2022). See my [author page](https://www.amazon.com/stores/author/B0B96QNH9S).
+- **Most Disruptive Award** from the UK Ministry of Justice for algorithms that help courts deliver justice faster
+- **UK Exceptional Talent Visa** in Digital Technology for machine learning and compiler design
+- **University of Bristol**, BEng Computer Science and Electronics: First Class Honours and ranked first in the course
+- **Speaker**, Money20/20 Europe (2019)
