@@ -1,6 +1,6 @@
 <h1 align="center">Ambuj A.</h1>
 
-<h3 align="center">I build compilers for AI.</h3>
+<h3 align="center">My compiler trains a 1.2 billion weight AI on a MacBook Air with no fan.</h3>
 
 <p align="center"><a href="https://github.com/ambujone/frugl"><b>frugl</b></a> is my open-source language and compiler for building LLMs. You write the model, the loss and the optimizer.<br>It works out the backward pass and writes C, Metal, CUDA or WebAssembly. Its add-on <a href="https://github.com/ambujone/promptjit"><b>promptjit</b></a> moves work from a big AI to your own small one.</p>
 
