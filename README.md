@@ -16,16 +16,16 @@
 <td width="50%" valign="top"><h2>58 lines match PyTorch</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>As many right as Claude Opus</h2>You paste a medical paper and a small AI says what kind of study it is. It learned from 5,051 papers and got <b>474 of 500</b> new ones right. Claude Opus with only a prompt got 473. It runs in your browser.<br><br><a href="https://huggingface.co/spaces/ambuj1/medical-paper-sorter"><b>Try it on a paper</b></a></td>
-<td valign="top"><h2>55% off the AI bill</h2>A tiny AI answered 124 of 187 real receipts and Claude Opus did the rest. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
+<td valign="top"><h2>474 right. Claude Opus got 473.</h2>You paste a medical paper and a <b>small AI in your browser</b> says what kind of study it is. Both got the same 500 papers.<br><br><a href="https://huggingface.co/spaces/ambuj1/medical-paper-sorter"><b>Try it on a paper</b></a></td>
+<td valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>15.4 to 8.3 GiB</h2>The memory to train all <b>1.2 billion weights</b> of Llama 3.2 1B. frugl stores some values in fewer bits to get there. Then it ran on a MacBook Air with no fan.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
+<td valign="top"><h2>15.4 to 8.3 GiB</h2>The memory to train all <b>1.2 billion weights</b> of Llama 3.2 1B, before and after frugl. Then it ran on a MacBook Air with no fan.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
 <td valign="top"><h2>One bad note, one wrong answer</h2>An old note can make your AI say something false. See <b>which note did it</b>, pull it out and ask again.<br><br><a href="https://ambujone.github.io/onebadmemory/"><b>Find the bad note</b></a></td>
 </tr>
 </table>
 
-<p align="center"><sub>The AI results are single test runs on public data. The bill is at list price without prompt caching. The links show how they were measured.</sub></p>
+<p align="center"><sub>The AI results are single test runs on public data. The bill is at list price. The links show how they were measured.</sub></p>
 
 <p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa<br>Open to contract work: compilers, ML systems and AI agents</sub></p>
 
@@ -35,9 +35,7 @@
 
 Show a small open model some example chats and it learns to answer your way. No cloud GPU and no API key. Your data stays on your machine.
 
-**467 of 500 right after learning from 60 examples.** A small AI learned to sort customer reviews in about 2 minutes, without a graphics card. [Do it with your own](https://github.com/ambujone/frugl/blob/main/docs/own-your-ai.md).
-
-<sub>115 seconds with the download on a Linux server with 8 processor cores.</sub>
+**467 of 500 right after learning from 60 examples.** A small AI learned to sort customer reviews in about 2 minutes, on a computer without a graphics card. [Do it with your own](https://github.com/ambujone/frugl/blob/main/docs/own-your-ai.md).
 
 **"Where should I go on holiday?"**
 
