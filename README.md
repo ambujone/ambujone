@@ -2,25 +2,23 @@
 
 <h3 align="center">I make big AI work on small computers and I publish the proof.</h3>
 
-<p align="center">Compiler and AI engineer. I build <a href="https://github.com/ambujone/frugl"><b>frugl</b></a>, a compiler that trains LLMs on a laptop.<br>My fixes are in <b>LLVM</b>, <b>Julia</b>, <b>Hermes Agent</b> and <b>REA</b>. I also build tools that show why an AI said something false.</p>
+<p align="center"><b>Build an AI that you own.</b> It learns your work and runs on your computer. No bill comes for a call.<br><a href="https://github.com/ambujone/frugl"><b>frugl</b></a> is free and open source: read it, change it, keep it.</p>
 
-<p align="center">
-<a href="https://ambujone.github.io/frugl/teach.html"><b>Build a tiny AI in your browser</b></a> &nbsp;·&nbsp;
-<a href="https://x.com/ambujone">X</a> &nbsp;·&nbsp;
-<a href="https://www.linkedin.com/in/ambujaa/">LinkedIn</a>
-</p>
+<p align="center"><a href="https://ambujone.github.io/frugl/teach.html"><b>Build a tiny AI in your browser</b></a> &nbsp;·&nbsp; <a href="https://github.com/ambujone/frugl"><b>Star frugl to find it again</b></a></p>
+
+<p align="center">Compiler and AI engineer. My fixes are in <b>LLVM</b>, <b>Julia</b>, <b>Hermes Agent</b> and <b>REA</b>.<br><a href="https://x.com/ambujone">X</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/ambujaa/">LinkedIn</a></p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><h2>Merged in LLVM and Julia</h2>Compilers sometimes turn a correct program into a wrong one. I find out why and fix it. The maintainers merged the fixes, and more in the agents Hermes Agent and REA.<br><br><a href="#merged-upstream"><b>See the best ones</b></a></td>
-<td width="50%" valign="top"><h2>58 lines match PyTorch</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
+<td width="50%" valign="top"><h2>60 examples. 467 of 500 right.</h2>Show a small AI 60 customer reviews. <b>About 2 minutes later</b> it sorts new ones, on a computer without a graphics card.<br><br><a href="https://github.com/ambujone/frugl/blob/main/docs/own-your-ai.md"><b>Teach it your work</b></a></td>
+<td width="50%" valign="top"><h2>474 right. Claude Opus got 473.</h2>You paste a medical paper and a <b>small AI in your browser</b> says what kind of study it is. Both got the same 500 papers.<br><br><a href="https://huggingface.co/spaces/ambuj1/medical-paper-sorter"><b>Try it on a paper</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>474 right. Claude Opus got 473.</h2>You paste a medical paper and a <b>small AI in your browser</b> says what kind of study it is. Both got the same 500 papers.<br><br><a href="https://huggingface.co/spaces/ambuj1/medical-paper-sorter"><b>Try it on a paper</b></a></td>
-<td valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
+<td valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169. Own the tiny AI. Rent the big one only for the hard work.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
+<td valign="top"><h2>1.2 billion weights. No fan.</h2>Train all of Llama 3.2 1B on a <b>MacBook Air</b>. frugl cuts the memory from 15.4 to 8.3 GiB.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>15.4 to 8.3 GiB</h2>The memory to train all <b>1.2 billion weights</b> of Llama 3.2 1B, before and after frugl. Then it ran on a MacBook Air with no fan.<br><br><a href="https://ambujone.github.io/frugl/"><b>Check your own model</b></a></td>
+<td valign="top"><h2>Merged in LLVM and Julia</h2>Compilers sometimes turn a correct program into a wrong one. I find out why and fix it. The maintainers merged the fixes, and more in the agents Hermes Agent and REA.<br><br><a href="#merged-upstream"><b>See the best ones</b></a></td>
 <td valign="top"><h2>One bad note, one wrong answer</h2>An old note can make your AI say something false. See <b>which note did it</b>, pull it out and ask again.<br><br><a href="https://ambujone.github.io/onebadmemory/"><b>Find the bad note</b></a></td>
 </tr>
 </table>
@@ -29,13 +27,11 @@
 
 <p align="center"><sub>Previously Head of AI Initiatives at Third Bridge · US patent · 4 books · UK Exceptional Talent visa<br>Open to contract work: compilers, ML systems and AI agents</sub></p>
 
-## What I built
+## Build your own
 
 ### [frugl](https://github.com/ambujone/frugl): train your own AI model on your laptop
 
 Show a small open model some example chats and it learns to answer your way. No cloud GPU and no API key. Your data stays on your machine.
-
-**467 of 500 right after learning from 60 examples.** A small AI learned to sort customer reviews in about 2 minutes, on a computer without a graphics card. [Do it with your own](https://github.com/ambujone/frugl/blob/main/docs/own-your-ai.md).
 
 **"Where should I go on holiday?"**
 
@@ -51,24 +47,7 @@ frugl app
 - **Try it free with nothing to install.** [Teach a model the rules of a support desk on Google Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) in 24 minutes. In my run it went from 42 to 274 of 400 support chats right.
 - **It checks before it starts.** frugl works out the memory first and tells you what to change if the training does not fit.
 - **Use it in your apps.** `frugl chat` talks to your model and `frugl serve` puts it behind an OpenAI-compatible API.
-- **My own compiler from end to end.** You write the model, the loss and the optimizer. frugl works out the backward pass and writes C, Metal or CUDA. It is written in Rust with no outside packages.
-
-<details>
-<summary>What the language looks like</summary>
-
-This is the attention function of its GPT-2:
-
-```rust
-fn attention(qkv: f32[B, T, 3*C]) -> f32[B, T, C] {
-  let q = qkv[:, :, 0:C    ].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
-  let k = qkv[:, :, C:2*C  ].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
-  let v = qkv[:, :, 2*C:3*C].reshape(B, T, NH, HS).permute(0, 2, 1, 3);
-  let p = softmax(causal_mask(q @ k.T * (1.0 / sqrt(HS))), -1);
-  return (p @ v).permute(0, 2, 1, 3).reshape(B, T, C);
-}
-```
-
-</details>
+- **A compiler from end to end.** You write the model, the loss and the optimizer. frugl works out the backward pass and writes C, Metal or CUDA. It is written in Rust with no outside packages.
 
 ### [promptjit](https://github.com/ambujone/promptjit): stop paying a big AI for easy work
 
