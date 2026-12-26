@@ -16,7 +16,7 @@
 <td width="50%" valign="top"><h2>58 lines match PyTorch</h2>nanoGPT written in frugl. Its loss stays within <b>0.0000033</b> of PyTorch's for all 2,000 steps of training on Shakespeare.<br><br><a href="https://github.com/ambujone/frugl/tree/main/examples/nanogpt"><b>Read the 58 lines</b></a></td>
 </tr>
 <tr>
-<td valign="top"><h2>274 right against 151</h2>A tiny AI that I trained beat one <b>60 times its size</b> at understanding requests to a home assistant. Both got the same 400 requests. The large one only got a prompt.<br><br><a href="https://ambujone.github.io/frugl/jobs.html"><b>Read every answer</b></a></td>
+<td valign="top"><h2>As many right as Claude Opus</h2>You paste a medical paper and a small AI says what kind of study it is. It got <b>473 of 500</b> right and so did Claude Opus. It runs in your browser.<br><br><a href="https://huggingface.co/spaces/ambuj1/medical-paper-sorter"><b>Try it on a paper</b></a></td>
 <td valign="top"><h2>55% off the AI bill</h2>A tiny AI read 124 of 187 real receipts and Claude Opus read the hard ones. Together they got <b>167 right</b>. Claude Opus alone got 169.<br><br><a href="https://ambujone.github.io/promptjit/"><b>See what you could save</b></a></td>
 </tr>
 <tr>
@@ -35,6 +35,8 @@
 
 Show a small open model some example chats and it learns to answer your way. No cloud GPU and no API key. Your data stays on your machine.
 
+**467 of 500 right after learning from 60 examples.** A small AI learned to sort customer reviews in about 2 minutes, on a computer without a graphics card. [Do it with your own](https://github.com/ambujone/frugl/blob/main/docs/own-your-ai.md).
+
 **"Where should I go on holiday?"**
 
 | Before | After 48 seconds of training on a MacBook Air |
@@ -48,7 +50,6 @@ frugl app
 
 - **Try it free with nothing to install.** [Teach a model the rules of a support desk on Google Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) in 24 minutes. In my run it went from 42 to 274 of 400 support chats right.
 - **It checks before it starts.** frugl works out the memory first and tells you what to change if the training does not fit.
-- **Big models too.** It trained LoRA on Qwen3.8-27B and Qwen3-30B-A3B with 4-bit weights on one NVIDIA A10. Peak memory came within 2% of its plan both times.
 - **Use it in your apps.** `frugl chat` talks to your model and `frugl serve` puts it behind an OpenAI-compatible API.
 - **My own compiler from end to end.** You write the model, the loss and the optimizer. frugl works out the backward pass and writes C, Metal or CUDA. It is written in Rust with no outside packages.
 
