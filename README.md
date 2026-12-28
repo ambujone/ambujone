@@ -20,7 +20,7 @@ Give it any text. One command trains a small language model on it and draws the 
 
 ## Your code is right. The compiler makes it wrong.
 
-The worst compiler bug gives you a wrong answer and no error. **16 of my pull requests are merged in LLVM and 8 in Julia.** Five that fixed a wrong answer:
+The worst compiler bug gives you a wrong answer and no error. **My fixes are merged in LLVM and Julia.** Five that stopped a wrong answer:
 
 | What went wrong | Fix |
 |---|---|
